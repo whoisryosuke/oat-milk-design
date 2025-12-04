@@ -20,6 +20,7 @@ import ThemeProvider from "./components/ThemeProvider/ThemeProvider";
 import generateLightTheme from "./themes/colors/light";
 import generateDarkTheme from "./themes/colors/dark";
 import { BASE_COLORS as baseColors } from "./themes/colors/base";
+import { base as baseTheme } from "./themes";
 
 export {
   AppWrapper,
@@ -44,4 +45,5 @@ export {
   generateLightTheme,
   generateDarkTheme,
   baseColors,
+  baseTheme,
 };
