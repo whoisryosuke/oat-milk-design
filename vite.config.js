@@ -1,12 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import dts from "vite-plugin-dts";
+import stylex from "@stylexjs/unplugin";
 import { resolve } from "node:path";
 import { name } from "./package.json";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), dts()],
+  plugins: [stylex.vite(), react(), dts()],
   build: {
     lib: {
       entry: resolve("src", "index.ts"),
@@ -20,12 +21,12 @@ export default defineConfig({
         "react",
         "react/jsx-runtime",
         "react-dom",
-        "styled-components",
+        // "styled-components",
       ],
       output: {
         globals: {
           react: "React",
-          "styled-components": "styled-components",
+          // "styled-components": "styled-components",
           "react-dom": "ReactDOM",
           "react/jsx-runtime": "react/jsx-runtime",
         },
