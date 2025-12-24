@@ -1,12 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
+import { colors } from "../../themes/tokens.stylex";
 
 const styles = stylex.create({
   violet: {
     backgroundColor: {
-      default: "blueviolet",
+      default: colors["--oat-color-slate-1"],
       ":hover": "darkviolet",
     },
-    color: "white",
+    color: colors["--oat-color-slate-10"],
   },
   gray: {
     backgroundColor: {
