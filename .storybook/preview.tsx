@@ -28,7 +28,7 @@ const preview: Preview = {
           display="flex"
           justifyContent="center"
           alignItems="center"
-          style={{ inset: 0 }}
+          style={{ inset: 0, minWidth: "300px", minHeight: "300px" }}
         >
           <Story />
         </Box>
