@@ -97,7 +97,7 @@ ${content.join("\n")}
       .replace(" ", "-")
       .toLowerCase();
 
-    return `"${varName}": { default: light["${varName}"], [DARK]: dark["${varName}"] },`;
+    return `"--oat-${varName}": { default: light["${varName}"], [DARK]: dark["${varName}"] },`;
   });
 
   console.log("styleXVarsDefs", styleXVarsDefs);
