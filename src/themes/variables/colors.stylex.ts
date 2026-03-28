@@ -1,4 +1,4 @@
-import * as stylex from "@stylexjs/stylex";
+import { defineVars } from "@stylexjs/stylex";
 
 export const light = {
   "tomato-1": "rgba(255,252,252,255)",
@@ -1603,7 +1603,7 @@ export const dark = {
 
 const DARK = "@media (prefers-color-scheme: dark)";
 
-export const colors = stylex.defineVars({
+export const colors = defineVars({
   "--oat-tomato-1": { default: light["tomato-1"], [DARK]: dark["tomato-1"] },
   "--oat-tomato-2": { default: light["tomato-2"], [DARK]: dark["tomato-2"] },
   "--oat-tomato-3": { default: light["tomato-3"], [DARK]: dark["tomato-3"] },
