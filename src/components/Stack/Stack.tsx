@@ -1,50 +1,46 @@
-import { CSSProperties, PropsWithChildren } from "react";
-import styled from "@emotion/styled";
-import Box, { BoxProps } from "../Box/Box";
+import * as stylex from "@stylexjs/stylex";
+import React, { CSSProperties, PropsWithChildren } from "react";
+import { flex, flexGap } from "../../themes/variants/flex.stylex";
 
-type StackContainerProps = {
-  flexDirection: CSSProperties["flexDirection"];
-  flexWrap: CSSProperties["flexWrap"];
-  gap?: CSSProperties["gap"];
-};
+const styles = stylex.create({
+  container: {
+    margin: 0,
+    padding: 0,
+  },
+});
 
-const StackContainer = styled(Box)<StackContainerProps>`
-  display: flex;
-  flex-direction: ${({ flexDirection }) => flexDirection};
-  flex-wrap: ${({ flexWrap }) => flexWrap};
-  gap: ${({ gap }) => gap};
-`;
-
-export type StackProps = BoxProps & {
-  gap?: CSSProperties["gap"];
-  vertical?: boolean;
-  // Flex-wrap, wraps content to next line
-  wrap?: boolean;
-  // Wrap elements in a `<Box>` component
-  wrapper?: boolean;
-  style?: CSSProperties;
-  responsive?: boolean;
+type Props = {
+  style?: stylex.StyleXStyles;
+  centered: boolean;
+  wrap: boolean;
+  vertical: boolean;
+  gap: keyof typeof flexGap;
 };
 
 const Stack = ({
-  vertical = false,
-  wrap = false,
-  // responsive = true,
   style,
+  centered,
+  wrap,
+  vertical,
+  gap = 1,
   children,
   ...props
-}: PropsWithChildren<StackProps>) => {
-  const orientation = vertical ? "column" : "row";
-
+}: PropsWithChildren<Props>) => {
   return (
-    <StackContainer
-      flexDirection={orientation}
-      flexWrap={wrap ? "wrap" : "nowrap"}
-      style={style}
+    <div
+      {...stylex.props(
+        styles.container,
+        flex.base,
+        centered && flex.centered,
+        wrap && flex.wrap,
+        vertical && flex.vertical,
+        flexGap[gap],
+        style,
+      )}
       {...props}
     >
       {children}
-    </StackContainer>
+    </div>
   );
 };
 

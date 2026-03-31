@@ -1,41 +1,56 @@
-import styled from "@emotion/styled";
-import { ColorTheme } from "../../themes/colors/dark";
-import { BaseTheme } from "../../themes/base";
-import { up } from "../../utils/theme";
-import { CSSProperties } from "react";
+import { colors } from "../../themes/variables/colors.stylex";
+import * as stylex from "@stylexjs/stylex";
+import {
+  fonts,
+  fontSizes,
+  fontWeights,
+} from "../../themes/variables/typography.stylex";
+import React, { CSSProperties, PropsWithChildren } from "react";
+import {
+  fontSizeStyles,
+  textStyles,
+} from "../../themes/variants/typography.stylex";
 
-export type TextProps = {
-  color?: keyof ColorTheme["colors"];
-  fontFamily?: keyof BaseTheme["fonts"] | CSSProperties["fontFamily"];
-  fontSize?: keyof BaseTheme["fontSizes"] | CSSProperties["fontSize"];
-  fontWeight?: keyof BaseTheme["fontWeights"] | CSSProperties["fontWeight"];
-  lineHeight?: keyof BaseTheme["lineHeights"] | CSSProperties["lineHeight"];
-  display?: CSSProperties["display"];
+const styles = stylex.create({
+  text: {
+    fontFamily: fonts.body,
+    fontWeight: fontWeights.bold,
+    color: colors["--oat-mauve-12"],
+    margin: 0,
+    padding: 0,
+  },
+});
+
+type Props = {
+  as: "p" | "label" | "h1";
+  fontSize?: keyof typeof fontSizeStyles;
+  variant?: keyof typeof textStyles;
+  style: stylex.StyleXStyles;
 };
 
-type TextComponentProps = React.HTMLProps<
-  HTMLParagraphElement | HTMLLabelElement
-> &
-  TextProps;
+const Text = ({
+  as: UserComponent,
+  children,
+  fontSize,
+  variant,
+  style,
+  ...props
+}: PropsWithChildren<Props>) => {
+  const Component = UserComponent ?? "p";
 
-const Text = styled.p<TextComponentProps>`
-  color: ${({ theme, color }) => up([color], theme.colors, "inherit")};
-
-  font-family: ${({ theme, fontFamily }) =>
-    up([fontFamily], theme.fonts, theme.fonts.body)};
-  font-size: ${({ theme, fontSize }) =>
-    up([fontSize], theme.fontSizes, "1rem")};
-  font-weight: ${({ theme, fontWeight }) =>
-    up([fontWeight], theme.fontWeights, "normal")};
-  line-height: ${({ theme, lineHeight }) =>
-    up([lineHeight], theme.lineHeights, "1.5rem")};
-
-  display: ${({ display }) => (display ? display : "block")};
-`;
-
-Text.defaultProps = {
-  fontFamily: "body",
-  fontSize: 3,
+  return (
+    <Component
+      {...stylex.props(
+        styles.text,
+        fontSize && fontSizeStyles[fontSize],
+        variant && textStyles[variant],
+        style,
+      )}
+      {...props}
+    >
+      {children}
+    </Component>
+  );
 };
 
 export default Text;

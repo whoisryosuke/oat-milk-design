@@ -1,101 +1,73 @@
-import styled from "@emotion/styled";
-import { ColorTheme } from "../../themes/colors/dark";
+import React, { PropsWithChildren } from "react";
+import * as stylex from "@stylexjs/stylex";
 import {
-  mrup,
-  ThemeTokenKey,
-  up,
-  UtilityPropResponsive,
-} from "../../utils/theme";
-import { CSSProperties } from "react";
+  marginBottomStyles,
+  marginLeftStyles,
+  marginRightStyles,
+  marginTopStyles,
+} from "../../themes/variants/margin.stylex";
+import {
+  paddingBottomStyles,
+  paddingLeftStyles,
+  paddingRightStyles,
+  paddingTopStyles,
+} from "../../themes/variants/padding.stylex";
 
-export type BoxProps = React.HTMLAttributes<HTMLDivElement> & {
-  bg?: keyof ColorTheme["colors"];
-  color?: keyof ColorTheme["colors"];
-  p?: UtilityPropResponsive<"space", "padding">;
-  px?: UtilityPropResponsive<"space", "paddingLeft">;
-  py?: UtilityPropResponsive<"space", "paddingLeft">;
-  pl?: UtilityPropResponsive<"space", "paddingLeft">;
-  pr?: UtilityPropResponsive<"space", "paddingLeft">;
-  pb?: UtilityPropResponsive<"space", "paddingLeft">;
-  pt?: UtilityPropResponsive<"space", "paddingLeft">;
-  m?: UtilityPropResponsive<"space", "margin">;
-  mx?: UtilityPropResponsive<"space", "marginLeft">;
-  my?: UtilityPropResponsive<"space", "marginLeft">;
-  ml?: UtilityPropResponsive<"space", "marginLeft">;
-  mr?: UtilityPropResponsive<"space", "marginLeft">;
-  mb?: UtilityPropResponsive<"space", "marginLeft">;
-  mt?: UtilityPropResponsive<"space", "marginLeft">;
-  width?: CSSProperties["width"];
-  height?: CSSProperties["height"];
-  display?: CSSProperties["display"];
-  position?: CSSProperties["position"];
-  justifyContent?: CSSProperties["justifyContent"];
-  justifyItems?: CSSProperties["justifyItems"];
-  justifySelf?: CSSProperties["justifySelf"];
-  alignContent?: CSSProperties["alignContent"];
-  alignItems?: CSSProperties["alignItems"];
-  alignSelf?: CSSProperties["alignSelf"];
+const styles = stylex.create({
+  box: {
+    margin: 0,
+    padding: 0,
+  },
+});
 
-  borderStyle?: CSSProperties["borderStyle"];
-  borderWidth?: CSSProperties["borderWidth"];
-  borderLeftWidth?: CSSProperties["borderLeftWidth"];
-  borderRightWidth?: CSSProperties["borderRightWidth"];
-  borderTopWidth?: CSSProperties["borderTopWidth"];
-  borderBottomWidth?: CSSProperties["borderBottomWidth"];
-  borderColor?: keyof ColorTheme["colors"] | CSSProperties["borderColor"];
+type Props = {
+  // Margin
+  ml?: keyof typeof marginLeftStyles;
+  mr?: keyof typeof marginRightStyles;
+  mt?: keyof typeof marginTopStyles;
+  mb?: keyof typeof marginBottomStyles;
+
+  // Padding
+  pl?: keyof typeof paddingLeftStyles;
+  pr?: keyof typeof paddingRightStyles;
+  pt?: keyof typeof paddingTopStyles;
+  pb?: keyof typeof paddingBottomStyles;
+  style?: stylex.StyleXStyles;
 };
 
-const Box = styled.div<BoxProps>`
-  background-color: ${({ theme, bg }) => up([bg], theme.colors, "inherit")};
-  color: ${({ theme, color }) => up([color], theme.colors, "inherit")};
+const Box = ({
+  ml,
+  mr,
+  mt,
+  mb,
+  pl,
+  pr,
+  pt,
+  pb,
+  children,
+  style,
+  ...props
+}: PropsWithChildren<Props>) => {
+  return (
+    <div
+      {...stylex.props(
+        styles.box,
+        ml != undefined && marginLeftStyles[ml],
+        mr != undefined && marginRightStyles[mr],
+        mt != undefined && marginTopStyles[mt],
+        mb != undefined && marginBottomStyles[mb],
 
-  width: ${({ width }) => (width ? width : "auto")};
-  height: ${({ height }) => (height ? height : "auto")};
-  display: ${({ display }) => (display ? display : "block")};
-  position: ${({ position }) => (position ? position : "static")};
-
-  justify-content: ${({ justifyContent }) => justifyContent ?? "normal"};
-  justify-items: ${({ justifyItems }) => justifyItems ?? "legacy"};
-  justify-self: ${({ justifySelf }) => justifySelf ?? "auto"};
-  align-content: ${({ alignContent }) => alignContent ?? "normal"};
-  align-items: ${({ alignItems }) => alignItems ?? "inherit"};
-  align-self: ${({ alignSelf }) => alignSelf ?? "auto"};
-
-  border-style: ${({ borderStyle }) => borderStyle ?? "none"};
-  border-left-width: ${({ theme, borderLeftWidth, borderWidth }) =>
-    up([borderLeftWidth, borderWidth], theme.space, "0px")};
-  border-right-width: ${({ theme, borderRightWidth, borderWidth }) =>
-    up([borderRightWidth, borderWidth], theme.space, "0px")};
-  border-top-width: ${({ theme, borderTopWidth, borderWidth }) =>
-    up([borderTopWidth, borderWidth], theme.space, "0px")};
-  border-bottom-width: ${({ theme, borderBottomWidth, borderWidth }) =>
-    up([borderBottomWidth, borderWidth], theme.space, "0px")};
-  border-color: ${({ theme, borderColor }) =>
-    up([borderColor], theme.colors, "transparent") ?? "none"};
-
-  ${({ theme, ...props }) =>
-    mrup(
-      [
-        "m",
-        "mx",
-        "my",
-        "ml",
-        "mr",
-        "mt",
-        "mb",
-        "p",
-        "px",
-        "py",
-        "pl",
-        "pr",
-        "pt",
-        "pb",
-      ],
-      theme,
-      props as Record<string, ThemeTokenKey | object>
-    )}
-`;
-// ${({ theme, m }) => rup("margin", m, theme.space)}
-// ${({ theme, p }) => rup("padding", p, theme.space)}
+        pl != undefined && paddingLeftStyles[pl],
+        pr != undefined && paddingRightStyles[pr],
+        pt != undefined && paddingTopStyles[pt],
+        pb != undefined && paddingBottomStyles[pb],
+        style,
+      )}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+};
 
 export default Box;

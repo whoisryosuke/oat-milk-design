@@ -1,7 +1,7 @@
 import { props } from "@stylexjs/stylex";
 import { useThemeStore } from "../../store/app";
-import { ThemeOptions } from "@/themes/index";
-import { darkTheme } from "@/themes/variables/colors.stylex";
+import { darkTheme } from "../../themes/variables/colors.stylex";
+import { ThemeOptions } from "../../themes";
 
 /* eslint-disable-next-line */
 export interface ThemeProviderProps {
