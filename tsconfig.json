@@ -23,7 +23,6 @@
     "paths": {
       "@/assets/*": ["./src/assets/*"],
       "@/components/*": ["./src/components/*"],
-      "@/themes/*": ["./src/themes/*"],
       "@/store/*": ["./src/store/*"],
       "@/utils/*": ["./src/utils/*"]
     }
