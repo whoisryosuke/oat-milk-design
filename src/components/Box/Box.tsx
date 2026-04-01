@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from "react";
+import React, { CSSProperties, PropsWithChildren } from "react";
 import * as stylex from "@stylexjs/stylex";
 import {
   marginBottomStyles,
@@ -12,15 +12,28 @@ import {
   paddingRightStyles,
   paddingTopStyles,
 } from "../../themes/variants/padding.stylex";
+import {
+  BREAKPOINT_MEDIA_QUERIES_MAP,
+  BREAKPOINT_MEDIA_QUERIES_MAP as MP,
+  ResponsiveStyleProp,
+} from "../../themes/variables/breakpoints.stylex";
 
 const styles = stylex.create({
   box: {
     margin: 0,
     padding: 0,
+    width: {
+      default: "var(--width, auto)",
+      [MP.sm]: "var(--width-sm, var(--width))",
+    },
   },
 });
 
 type Props = {
+  // Responsive props
+  width: ResponsiveStyleProp<CSSProperties["width"]>;
+
+  // Utility props
   // Margin
   ml?: keyof typeof marginLeftStyles;
   mr?: keyof typeof marginRightStyles;
@@ -35,7 +48,31 @@ type Props = {
   style?: stylex.StyleXStyles;
 };
 
+function handleResponsiveProps(
+  props: Record<string, ResponsiveStyleProp<any>>,
+) {
+  const inlineStyles = {} as Record<string, any>;
+
+  // Loop over all props (width, height, etc)
+  for (const prop in props) {
+    // Loop over each responsive breakpoint item
+    for (const breakpoint in props[prop]) {
+      // We generate a CSS class name for each breakpoint(e.g. `--width-md`)
+      // Default breakpoint has no suffix (e.g. `--width`)
+      const breakpointKey =
+        breakpoint as keyof typeof BREAKPOINT_MEDIA_QUERIES_MAP;
+      const breakpointVar = breakpoint == "default" ? "" : `-${breakpoint}`;
+      const cssVarName = `--${prop}${breakpointVar}`;
+
+      inlineStyles[cssVarName] = props[prop][breakpointKey];
+    }
+  }
+  // Assert CSS props type because we use CSS vars (which aren't included by default)
+  return inlineStyles as CSSProperties;
+}
+
 const Box = ({
+  width = { default: "100px", sm: "420px" },
   ml,
   mr,
   mt,
@@ -48,6 +85,7 @@ const Box = ({
   style,
   ...props
 }: PropsWithChildren<Props>) => {
+  const inlineStyles = handleResponsiveProps({ width });
   return (
     <div
       {...stylex.props(
@@ -63,6 +101,7 @@ const Box = ({
         pb != undefined && paddingBottomStyles[pb],
         style,
       )}
+      style={inlineStyles}
       {...props}
     >
       {children}

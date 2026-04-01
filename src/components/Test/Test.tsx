@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import { colors } from "../../themes/variables/colors.stylex";
+import { CSSProperties, useState } from "react";
 
 const styles = stylex.create({
   violet: {
@@ -20,11 +21,20 @@ const styles = stylex.create({
 
 type Props = {
   variant: "violet" | "gray";
+  size: Record<string, CSSProperties["width"]>;
 };
 
 const Test = ({ variant, ...props }: Props) => {
+  const [padding, setPadding] = useState(0);
+
+  const indoorStyle = stylex.create({
+    test: {
+      padding: 0,
+    },
+  });
+
   return (
-    <div {...props} {...stylex.props(styles[variant])}>
+    <div {...props} {...stylex.props(styles[variant], indoorStyle.test)}>
       Test
     </div>
   );
