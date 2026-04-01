@@ -17,6 +17,7 @@ import {
   BREAKPOINT_MEDIA_QUERIES_MAP as MP,
   ResponsiveStyleProp,
 } from "../../themes/variables/breakpoints.stylex";
+import { responsive } from "../../themes/variants/responsive.stylex";
 
 const styles = stylex.create({
   box: {
@@ -49,12 +50,14 @@ type Props = {
 };
 
 function handleResponsiveProps(
-  props: Record<string, ResponsiveStyleProp<any>>,
+  props: Record<string, ResponsiveStyleProp<any> | any | undefined>,
 ) {
   const inlineStyles = {} as Record<string, any>;
 
   // Loop over all props (width, height, etc)
   for (const prop in props) {
+    // Prop is undefined? Skip.
+    if (props[prop] == undefined) continue;
     // Loop over each responsive breakpoint item
     for (const breakpoint in props[prop]) {
       // We generate a CSS class name for each breakpoint(e.g. `--width-md`)
@@ -85,20 +88,31 @@ const Box = ({
   style,
   ...props
 }: PropsWithChildren<Props>) => {
-  const inlineStyles = handleResponsiveProps({ width });
+  const inlineStyles = handleResponsiveProps({
+    width,
+    ml,
+    mr,
+    mt,
+    mb,
+    pl,
+    pr,
+    pt,
+    pb,
+  });
   return (
     <div
       {...stylex.props(
         styles.box,
-        ml != undefined && marginLeftStyles[ml],
-        mr != undefined && marginRightStyles[mr],
-        mt != undefined && marginTopStyles[mt],
-        mb != undefined && marginBottomStyles[mb],
+        responsive.layout,
+        // ml != undefined && marginLeftStyles[ml],
+        // mr != undefined && marginRightStyles[mr],
+        // mt != undefined && marginTopStyles[mt],
+        // mb != undefined && marginBottomStyles[mb],
 
-        pl != undefined && paddingLeftStyles[pl],
-        pr != undefined && paddingRightStyles[pr],
-        pt != undefined && paddingTopStyles[pt],
-        pb != undefined && paddingBottomStyles[pb],
+        // pl != undefined && paddingLeftStyles[pl],
+        // pr != undefined && paddingRightStyles[pr],
+        // pt != undefined && paddingTopStyles[pt],
+        // pb != undefined && paddingBottomStyles[pb],
         style,
       )}
       style={inlineStyles}

@@ -6,8 +6,25 @@ const breakpointKeys = Object.keys(
   BREAKPOINT_MEDIA_QUERIES,
 ) as (keyof typeof BREAKPOINT_MEDIA_QUERIES)[];
 
+const CSS_SHORTHAND_IGNORE = ["mx", "my", "px", "py"];
+
+const CSS_SHORTHAND_MAP = {
+  ml: ["marginLeft"],
+  mr: ["marginRight"],
+  mt: ["marginTop"],
+  mb: ["marginBottom"],
+  mx: ["marginLeft", "marginRight"],
+  my: ["marginTop", "marginBottom"],
+  pl: ["paddingLeft"],
+  pr: ["paddingRight"],
+  pt: ["paddingTop"],
+  pb: ["paddingBottom"],
+  px: ["paddingLeft", "paddingRight"],
+  py: ["paddingTop", "paddingBottom"],
+};
+
 // Responsive layout
-const propsArray = [
+const layoutProps = [
   // Size
   "width",
   "height",
@@ -41,26 +58,77 @@ const propsArray = [
   "py",
 ];
 
+// Typography
+const typographyProps = ["fontSize"];
+
 // The final style object for StyleX.create()
-const styleObj: Record<string, Record<string, any>> = { layout: {} };
+const styleObj: Record<string, Record<string, any>> = {
+  layout: {},
+  typography: {},
+};
 
-// Loop over all the props provided
-for (const prop of propsArray) {
-  const nested = {} as Record<string, any>;
+function generateStyleDefs(styleName: string, props: string[]) {
+  // Loop over all the props provided
+  for (const prop of props) {
+    if (CSS_SHORTHAND_IGNORE.includes(prop)) continue;
 
-  // Default – always present
-  nested.default = `var(--${prop}, auto)`;
+    const nested = {} as Record<string, any>;
 
-  // Loop over each possible breakpoint
-  for (const bpKey of breakpointKeys) {
-    if (bpKey === "default") continue; // already handled
+    // Default – always present
+    nested.default = `var(--${prop}, auto)`;
 
-    // e.g. [MQ.sm] => var(--width-sm, var(--width))
-    nested[`[MQ.${bpKey}]`] = `var(--${prop}-${bpKey}, var(--${prop}))`;
+    // Loop over each possible breakpoint
+    let bpIndex = -1;
+    for (const bpKey of breakpointKeys) {
+      bpIndex += 1;
+      if (bpKey === "default") continue; // already handled
+      const prevKey = bpIndex > 1 ? `-${breakpointKeys[bpIndex - 1]}` : "";
+
+      // Handle combined shorthand cases
+      // Because props like `mx` target 2 props the user can already use as props,
+      // we check for the direct prop (e.g. `marginLeft`) first, then fallback to combined prop.
+      // e.g. [MQ.sm] => var(--ml-sm, var(--mx-sm, var(--ml)))
+      if (prop == "pl" || prop == "pr") {
+        nested[`[MQ.${bpKey}]`] =
+          `var(--${prop}-${bpKey}, var(--px-${bpKey}, var(--${prop}${prevKey})))`;
+        continue;
+      }
+      if (prop == "pt" || prop == "pb") {
+        nested[`[MQ.${bpKey}]`] =
+          `var(--${prop}-${bpKey}, var(--py-${bpKey}, var(--${prop}${prevKey})))`;
+        continue;
+      }
+      if (prop == "ml" || prop == "mr") {
+        nested[`[MQ.${bpKey}]`] =
+          `var(--${prop}-${bpKey}, var(--mx-${bpKey}, var(--${prop}${prevKey})))`;
+        continue;
+      }
+      if (prop == "mt" || prop == "mb") {
+        nested[`[MQ.${bpKey}]`] =
+          `var(--${prop}-${bpKey}, var(--my-${bpKey}, var(--${prop}${prevKey})))`;
+        continue;
+      }
+
+      // Non-shorthand keys? Handle normally.
+      // We fallback to the last breakpoint variable (using the `prevKey`)
+      // e.g. [MQ.sm] => var(--width-sm, var(--width))
+      nested[`[MQ.${bpKey}]`] =
+        `var(--${prop}-${bpKey}, var(--${prop}${prevKey}))`;
+    }
+
+    // Handle the CSS shorthand magic
+    const styleProps =
+      // @ts-ignore - Really Typescript? We literally do a `in` check.
+      prop in CSS_SHORTHAND_MAP ? CSS_SHORTHAND_MAP[prop] : [prop];
+
+    styleProps.forEach((styleProp: string) => {
+      styleObj[styleName][styleProp] = nested;
+    });
   }
-
-  styleObj.layout[prop] = nested;
 }
+
+generateStyleDefs("layout", layoutProps);
+generateStyleDefs("typography", typographyProps);
 
 // Generate the `stylex.ts` file
 const header = `/**
