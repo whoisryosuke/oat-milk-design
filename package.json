@@ -22,7 +22,8 @@
     "format": "prettier --write src/**/*.{css,js,tsx,json}",
     "preview": "vite preview",
     "storybook": "storybook dev -p 4200",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "tsx": "tsx"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -42,6 +43,7 @@
     "@storybook/react-vite": "10.1.10",
     "@stylexjs/eslint-plugin": "^0.17.4",
     "@stylexjs/unplugin": "^0.17.4",
+    "@types/node": "^25.5.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@typescript-eslint/eslint-plugin": "^8.50.1",
@@ -53,6 +55,7 @@
     "eslint-plugin-storybook": "^10.1.10",
     "prettier": "^3.7.4",
     "storybook": "10.1.10",
+    "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.0",
     "vite-plugin-dts": "^4.5.4",
