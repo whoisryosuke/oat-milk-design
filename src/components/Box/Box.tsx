@@ -1,59 +1,58 @@
 import React, { CSSProperties, PropsWithChildren } from "react";
 import * as stylex from "@stylexjs/stylex";
-import {
-  marginBottomStyles,
-  marginLeftStyles,
-  marginRightStyles,
-  marginTopStyles,
-} from "../../themes/variants/margin.stylex";
-import {
-  paddingBottomStyles,
-  paddingLeftStyles,
-  paddingRightStyles,
-  paddingTopStyles,
-} from "../../themes/variants/padding.stylex";
-import {
-  BREAKPOINT_MEDIA_QUERIES_MAP,
-  BREAKPOINT_MEDIA_QUERIES_MAP as MP,
-  ResponsiveStyleProp,
-} from "../../themes/variables/breakpoints.stylex";
+import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
 import { responsive } from "../../themes/variants/responsive.stylex";
-import { space } from "../../themes/variables/spacing.stylex";
-import { fontSizes } from "../../themes/variables/typography.stylex";
 import { handleResponsiveProps } from "@/utils/theming/responsive";
+import { type SpaceProp } from "../../themes/variables/spacing.stylex";
 
 const styles = stylex.create({
   box: {
     margin: 0,
     padding: 0,
-    width: {
-      default: "var(--width, auto)",
-      [MP.sm]: "var(--width-sm, var(--width))",
-    },
   },
 });
 
 type Props = {
   // Responsive props
   width: ResponsiveStyleProp<CSSProperties["width"]>;
+  height: ResponsiveStyleProp<CSSProperties["height"]>;
+  minWidth: ResponsiveStyleProp<CSSProperties["minWidth"]>;
+  minHeight: ResponsiveStyleProp<CSSProperties["minHeight"]>;
+  maxWidth: ResponsiveStyleProp<CSSProperties["maxWidth"]>;
+  maxHeight: ResponsiveStyleProp<CSSProperties["maxHeight"]>;
+  position: ResponsiveStyleProp<CSSProperties["position"]>;
+  top: ResponsiveStyleProp<CSSProperties["top"]>;
+  left: ResponsiveStyleProp<CSSProperties["left"]>;
+  right: ResponsiveStyleProp<CSSProperties["right"]>;
+  bottom: ResponsiveStyleProp<CSSProperties["bottom"]>;
 
   // Utility props
   // Margin
-  ml?: keyof typeof marginLeftStyles;
-  mr?: keyof typeof marginRightStyles;
-  mt?: keyof typeof marginTopStyles;
-  mb?: keyof typeof marginBottomStyles;
+  ml?: SpaceProp;
+  mr?: SpaceProp;
+  mt?: SpaceProp;
+  mb?: SpaceProp;
 
   // Padding
-  pl?: keyof typeof paddingLeftStyles;
-  pr?: keyof typeof paddingRightStyles;
-  pt?: keyof typeof paddingTopStyles;
-  pb?: keyof typeof paddingBottomStyles;
+  pl?: SpaceProp;
+  pr?: SpaceProp;
+  pt?: SpaceProp;
+  pb?: SpaceProp;
   style?: stylex.StyleXStyles;
 };
 
 const Box = ({
   width,
+  height,
+  minWidth,
+  minHeight,
+  maxWidth,
+  maxHeight,
+  position,
+  top,
+  left,
+  right,
+  bottom,
   ml,
   mr,
   mt,
@@ -68,6 +67,16 @@ const Box = ({
 }: PropsWithChildren<Props>) => {
   const inlineStyles = handleResponsiveProps({
     width,
+    height,
+    minWidth,
+    minHeight,
+    maxWidth,
+    maxHeight,
+    position,
+    top,
+    left,
+    right,
+    bottom,
     ml,
     mr,
     mt,

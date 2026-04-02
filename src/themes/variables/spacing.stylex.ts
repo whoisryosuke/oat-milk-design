@@ -1,4 +1,5 @@
 import { defineVars } from "@stylexjs/stylex";
+import { CSSProperties } from "react";
 
 // export const spacing = stylex.defineVars({
 //   none: "0px",
@@ -10,6 +11,10 @@ import { defineVars } from "@stylexjs/stylex";
 //   xxlarge: "48px",
 //   xxxlarge: "96px",
 // });
+
+// We keep a reflection around since keyof space below is a CSS var (not ramped integer)
+export type SpaceRamp = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
+export type SpaceProp = SpaceRamp | CSSProperties["margin"];
 
 export const space = defineVars({
   "--oat-space-0": "0px",
