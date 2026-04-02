@@ -61,6 +61,15 @@ const layoutProps = [
 // Typography
 const typographyProps = ["fontSize"];
 
+function generateFallbackVars(prop: string, breakpoints: string[]) {
+  return breakpoints.reduce((merge, item) => {
+    // Handle first case
+    if (merge == "") return `var(--${prop})`;
+    // Nest merged items as CSS var fallback
+    return `var(--${prop}-${item}, ${merge})`;
+  }, "");
+}
+
 // The final style object for StyleX.create()
 const styleObj: Record<string, Record<string, any>> = {
   layout: {},
@@ -84,36 +93,40 @@ function generateStyleDefs(styleName: string, props: string[]) {
       if (bpKey === "default") continue; // already handled
       const prevKey = bpIndex > 1 ? `-${breakpointKeys[bpIndex - 1]}` : "";
 
+      const fallbackVars = generateFallbackVars(
+        prop,
+        breakpointKeys.slice(0, bpIndex),
+      );
+
       // Handle combined shorthand cases
       // Because props like `mx` target 2 props the user can already use as props,
       // we check for the direct prop (e.g. `marginLeft`) first, then fallback to combined prop.
       // e.g. [MQ.sm] => var(--ml-sm, var(--mx-sm, var(--ml)))
       if (prop == "pl" || prop == "pr") {
         nested[`[MQ.${bpKey}]`] =
-          `var(--${prop}-${bpKey}, var(--px-${bpKey}, var(--${prop}${prevKey})))`;
+          `var(--${prop}-${bpKey}, var(--px-${bpKey}, ${fallbackVars}))`;
         continue;
       }
       if (prop == "pt" || prop == "pb") {
         nested[`[MQ.${bpKey}]`] =
-          `var(--${prop}-${bpKey}, var(--py-${bpKey}, var(--${prop}${prevKey})))`;
+          `var(--${prop}-${bpKey}, var(--py-${bpKey}, ${fallbackVars}))`;
         continue;
       }
       if (prop == "ml" || prop == "mr") {
         nested[`[MQ.${bpKey}]`] =
-          `var(--${prop}-${bpKey}, var(--mx-${bpKey}, var(--${prop}${prevKey})))`;
+          `var(--${prop}-${bpKey}, var(--mx-${bpKey}, ${fallbackVars}))`;
         continue;
       }
       if (prop == "mt" || prop == "mb") {
         nested[`[MQ.${bpKey}]`] =
-          `var(--${prop}-${bpKey}, var(--my-${bpKey}, var(--${prop}${prevKey})))`;
+          `var(--${prop}-${bpKey}, var(--my-${bpKey}, ${fallbackVars}))`;
         continue;
       }
 
       // Non-shorthand keys? Handle normally.
       // We fallback to the last breakpoint variable (using the `prevKey`)
       // e.g. [MQ.sm] => var(--width-sm, var(--width))
-      nested[`[MQ.${bpKey}]`] =
-        `var(--${prop}-${bpKey}, var(--${prop}${prevKey}))`;
+      nested[`[MQ.${bpKey}]`] = `var(--${prop}-${bpKey}, ${fallbackVars})`;
     }
 
     // Handle the CSS shorthand magic
