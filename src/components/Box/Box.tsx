@@ -49,6 +49,10 @@ type Props = {
   style?: stylex.StyleXStyles;
 };
 
+const isObject = (val: any) => {
+  return val !== null && typeof val === "object" && !Array.isArray(val);
+};
+
 function handleResponsiveProps(
   props: Record<string, ResponsiveStyleProp<any> | any | undefined>,
 ) {
@@ -56,10 +60,19 @@ function handleResponsiveProps(
 
   // Loop over all props (width, height, etc)
   for (const prop in props) {
+    const propValue = props[prop];
     // Prop is undefined? Skip.
-    if (props[prop] == undefined) continue;
+    if (propValue == undefined) continue;
+
+    // Not responsive? Just pass it as a regular var
+    if (!isObject(propValue) && !Array.isArray(propValue)) {
+      const cssVarName = `--${prop}`;
+      inlineStyles[cssVarName] = propValue;
+      continue;
+    }
+
     // Loop over each responsive breakpoint item
-    for (const breakpoint in props[prop]) {
+    for (const breakpoint in propValue) {
       // We generate a CSS class name for each breakpoint(e.g. `--width-md`)
       // Default breakpoint has no suffix (e.g. `--width`)
       const breakpointKey =
@@ -67,7 +80,7 @@ function handleResponsiveProps(
       const breakpointVar = breakpoint == "default" ? "" : `-${breakpoint}`;
       const cssVarName = `--${prop}${breakpointVar}`;
 
-      inlineStyles[cssVarName] = props[prop][breakpointKey];
+      inlineStyles[cssVarName] = propValue[breakpointKey];
     }
   }
   // Assert CSS props type because we use CSS vars (which aren't included by default)
