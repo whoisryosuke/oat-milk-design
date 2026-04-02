@@ -13,6 +13,6 @@ const BREAKPOINT_MEDIA_QUERIES = {
 export const BREAKPOINT_MEDIA_QUERIES_MAP = defineConsts(
   BREAKPOINT_MEDIA_QUERIES,
 );
-export type ResponsiveStyleProp<T> = Partial<
-  Record<keyof typeof BREAKPOINT_MEDIA_QUERIES_MAP, T>
->;
+export type ResponsiveStyleProp<T> =
+  | Partial<Record<keyof typeof BREAKPOINT_MEDIA_QUERIES_MAP, T>>
+  | T;
