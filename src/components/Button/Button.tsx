@@ -10,7 +10,7 @@ const styles = stylex.create({
     fontWeight: fontWeights.bold,
     color: colors["--oat-mauve-12"],
     backgroundColor: colors["--oat-mauve-2"],
-    padding: space[4],
+    padding: space["--oat-space-4"],
     borderRadius: radius[1],
   },
 });

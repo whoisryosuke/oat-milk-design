@@ -60,7 +60,9 @@ function handleResponsiveProps(
 
   // Loop over all props (width, height, etc)
   for (const prop in props) {
-    const propValue = props[prop];
+    const propValue = Number.isInteger(props[prop])
+      ? `var(--oat-space-${props[prop]})`
+      : props[prop];
     // Prop is undefined? Skip.
     if (propValue == undefined) continue;
 

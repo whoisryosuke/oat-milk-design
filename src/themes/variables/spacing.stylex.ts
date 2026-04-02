@@ -12,20 +12,20 @@ import { defineVars } from "@stylexjs/stylex";
 // });
 
 export const space = defineVars({
-  0: "0px",
-  1: "2px",
-  2: "4px",
-  3: "8px",
-  4: "16px",
-  5: "24px",
-  6: "32px",
-  7: "48px",
-  8: "64px",
-  9: "96px",
-  10: "128px",
-  11: "192px",
-  12: "256px",
-  13: "512px",
+  "--oat-space-0": "0px",
+  "--oat-space-1": "2px",
+  "--oat-space-2": "4px",
+  "--oat-space-3": "8px",
+  "--oat-space-4": "16px",
+  "--oat-space-5": "24px",
+  "--oat-space-6": "32px",
+  "--oat-space-7": "48px",
+  "--oat-space-8": "64px",
+  "--oat-space-9": "96px",
+  "--oat-space-10": "128px",
+  "--oat-space-11": "192px",
+  "--oat-space-12": "256px",
+  "--oat-space-13": "512px",
 });
 
 export const columns = defineVars({
