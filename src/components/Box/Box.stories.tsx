@@ -19,6 +19,25 @@ const meta: Meta<typeof Box> = {
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   argTypes: {
+    // Size props
+    width: { control: "text", description: "Width in CSS units" },
+    height: { control: "text", description: "Height in CSS units" },
+    minWidth: { control: "text", description: "Minimum width" },
+    minHeight: { control: "text", description: "Minimum height" },
+    maxWidth: { control: "text", description: "Maximum width" },
+    maxHeight: { control: "text", description: "Maximum height" },
+    // Positioning props
+    position: {
+      control: "select",
+      options: ["static", "relative", "absolute", "fixed"],
+      description: "CSS position",
+    },
+    top: { control: "text", description: "Top offset" },
+    left: { control: "text", description: "Left offset" },
+    right: { control: "text", description: "Right offset" },
+    bottom: { control: "text", description: "Bottom offset" },
+    // Style prop
+    style: { control: "object", description: "Custom inline styles" },
     ml: {
       control: "select",
       options: Object.keys(marginLeftStyles),
@@ -116,3 +135,44 @@ export const AllVariants: Story = {
   },
   name: "All Variants Combined",
 };
+
+// Responsive prop stories
+export const Width: Story = {
+  args: { width: "200px", children: "Width 200px" },
+  name: "Width (200 px)",
+};
+export const Height: Story = {
+  args: { height: "150px", children: "Height 150px" },
+  name: "Height (150 px)",
+};
+export const MinWidth: Story = {
+  args: { minWidth: "100px", children: "Min Width 100px" },
+  name: "Min Width (100 px)",
+};
+export const MinHeight: Story = {
+  args: { minHeight: "80px", children: "Min Height 80px" },
+  name: "Min Height (80 px)",
+};
+export const MaxWidth: Story = {
+  args: { maxWidth: "300px", children: "Max Width 300px" },
+  name: "Max Width (300 px)",
+};
+export const MaxHeight: Story = {
+  args: { maxHeight: "200px", children: "Max Height 200px" },
+  name: "Max Height (200 px)",
+};
+export const PositionedBox: Story = {
+  args: {
+    position: "absolute",
+    top: "20px",
+    left: "30px",
+    width: "150px",
+    height: "100px",
+    children: "Positioned",
+  },
+  name: "Absolute Position (top/left)",
+};
+// export const StyledBox: Story = {
+//   args: { style: { backgroundColor: "#f0e68c" }, width: "120px", height: "80px", children: "Styled" },
+//   name: "Custom Inline Style",
+// };
