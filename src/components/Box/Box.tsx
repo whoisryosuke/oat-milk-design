@@ -18,6 +18,8 @@ import {
   ResponsiveStyleProp,
 } from "../../themes/variables/breakpoints.stylex";
 import { responsive } from "../../themes/variants/responsive.stylex";
+import { space } from "../../themes/variables/spacing.stylex";
+import { fontSizes } from "../../themes/variables/typography.stylex";
 
 const styles = stylex.create({
   box: {
@@ -49,6 +51,15 @@ type Props = {
   style?: stylex.StyleXStyles;
 };
 
+/**
+ * Maps prop names to their design tokens.
+ * Any `space` token is considered default (to save on space)
+ */
+const PROP_TO_TOKEN_MAP = {
+  fontSize: { name: "fontSize", vars: fontSizes },
+  default: { name: "space", vars: space },
+};
+
 const isObject = (val: any) => {
   return val !== null && typeof val === "object" && !Array.isArray(val);
 };
@@ -60,11 +71,18 @@ function handleResponsiveProps(
 
   // Loop over all props (width, height, etc)
   for (const prop in props) {
-    const propValue = Number.isInteger(props[prop])
-      ? `var(--oat-space-${props[prop]})`
-      : props[prop];
     // Prop is undefined? Skip.
-    if (propValue == undefined) continue;
+    if (props[prop] == undefined) continue;
+
+    // Check if prop value exists as design token
+    // e.g. `width={3}` translates to `width: var(--oat-space-3)`
+    const propToToken =
+      prop in PROP_TO_TOKEN_MAP
+        ? PROP_TO_TOKEN_MAP[prop]
+        : PROP_TO_TOKEN_MAP.default;
+    const tokenName = `--oat-${propToToken.name}-${props[prop]}`;
+    const propValue =
+      tokenName in propToToken.vars ? `var(${tokenName})` : props[prop];
 
     // Not responsive? Just pass it as a regular var
     if (!isObject(propValue) && !Array.isArray(propValue)) {
@@ -90,7 +108,7 @@ function handleResponsiveProps(
 }
 
 const Box = ({
-  width = { default: "100px", sm: "420px" },
+  width,
   ml,
   mr,
   mt,
@@ -116,20 +134,7 @@ const Box = ({
   });
   return (
     <div
-      {...stylex.props(
-        styles.box,
-        responsive.layout,
-        // ml != undefined && marginLeftStyles[ml],
-        // mr != undefined && marginRightStyles[mr],
-        // mt != undefined && marginTopStyles[mt],
-        // mb != undefined && marginBottomStyles[mb],
-
-        // pl != undefined && paddingLeftStyles[pl],
-        // pr != undefined && paddingRightStyles[pr],
-        // pt != undefined && paddingTopStyles[pt],
-        // pb != undefined && paddingBottomStyles[pb],
-        style,
-      )}
+      {...stylex.props(styles.box, responsive.layout, style)}
       style={inlineStyles}
       {...props}
     >
