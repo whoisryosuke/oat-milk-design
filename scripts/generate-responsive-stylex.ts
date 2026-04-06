@@ -72,8 +72,8 @@ function generateFallbackVars(prop: string, breakpoints: string[]) {
 
 // The final style object for StyleX.create()
 const styleObj: Record<string, Record<string, any>> = {
-  layout: {},
-  typography: {},
+  // layout: {},
+  // typography: {},
 };
 
 function generateStyleDefs(styleName: string, props: string[]) {
@@ -135,7 +135,10 @@ function generateStyleDefs(styleName: string, props: string[]) {
       prop in CSS_SHORTHAND_MAP ? CSS_SHORTHAND_MAP[prop] : [prop];
 
     styleProps.forEach((styleProp: string) => {
-      styleObj[styleName][styleProp] = nested;
+      if (!(styleProp in styleObj)) {
+        styleObj[styleProp] = {};
+      }
+      styleObj[styleProp][styleProp] = nested;
     });
   }
 }
@@ -152,9 +155,9 @@ import {
   BREAKPOINT_MEDIA_QUERIES_MAP as MQ,
 } from "../variables/breakpoints.stylex";
 
-`;
+export const responsive = stylex.create(`;
 
-const footer = "\n";
+const footer = ");\n";
 
 function serialize(obj: any, indent = 2) {
   return JSON.stringify(obj, null, indent)
@@ -162,16 +165,8 @@ function serialize(obj: any, indent = 2) {
     .replace(/"/g, "'"); // use single quotes for values
 }
 
-const content = Object.entries(styleObj).map(([styleKey, styleValues]) => {
-  const styleKeyCapitalized =
-    styleKey.charAt(0).toLocaleUpperCase() + styleKey.slice(1);
-  return `export const responsive${styleKeyCapitalized} = stylex.create(
-    ${serialize(styleValues, 2)}
-  );\n`;
-});
-
 const output = `${header}
-${content.join("\n")}
+${serialize(styleObj, 2)}
 ${footer}`;
 
 console.log(output);

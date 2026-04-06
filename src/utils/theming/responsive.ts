@@ -5,6 +5,22 @@ import {
 } from "../../themes/variables/breakpoints.stylex";
 import { space } from "../../themes/variables/spacing.stylex";
 import { fontSizes } from "../../themes/variables/typography.stylex";
+import { responsive } from "../../themes/variants/responsive.stylex";
+
+const CSS_SHORTHAND_MAP = {
+  ml: [responsive.marginLeft],
+  mr: [responsive.marginRight],
+  mt: [responsive.marginTop],
+  mb: [responsive.marginBottom],
+  mx: [responsive.marginLeft, responsive.marginRight],
+  my: [responsive.marginTop, responsive.marginBottom],
+  pl: [responsive.paddingLeft],
+  pr: [responsive.paddingRight],
+  pt: [responsive.paddingTop],
+  pb: [responsive.paddingBottom],
+  px: [responsive.paddingLeft, responsive.paddingRight],
+  py: [responsive.paddingTop, responsive.paddingBottom],
+};
 
 /**
  * Maps prop names to their design tokens.
@@ -19,15 +35,40 @@ const isObject = (val: any) => {
   return val !== null && typeof val === "object" && !Array.isArray(val);
 };
 
+export type StyleProp =
+  | keyof typeof responsive
+  | keyof typeof CSS_SHORTHAND_MAP;
+
 export function handleResponsiveProps(
-  props: Record<string, ResponsiveStyleProp<any> | any | undefined>,
+  props: Partial<Record<StyleProp, ResponsiveStyleProp<any> | any | undefined>>,
 ) {
-  const inlineStyles = {} as Record<string, any>;
+  // Generate inline styles (aka CSS vars)
+  const inlineStyles: Record<string, any> = {};
+
+  // Determine CSS classes to pass.
+  // We do this because if we pass all responsive styles to user,
+  // it would override external StyleX definitions they pass in.
+  const classNames = [];
 
   // Loop over all props (width, height, etc)
-  for (const prop in props) {
+  for (const key in props) {
+    // Cast 'prop' to keyof MyProps to access values safely
+    const prop = key as keyof typeof props;
     // Prop is undefined? Skip.
     if (props[prop] == undefined) continue;
+
+    // Find appropriate CSS class name
+    const responsiveClassName =
+      prop in responsive
+        ? [responsive[prop as keyof typeof responsive]]
+        : undefined;
+    const className =
+      prop in CSS_SHORTHAND_MAP
+        ? CSS_SHORTHAND_MAP[prop as keyof typeof CSS_SHORTHAND_MAP]
+        : responsiveClassName;
+    // No className? That means we don't support this prop - skip it.
+    if (className == undefined) continue;
+    classNames.push(...className);
 
     // Check if prop value exists as design token
     // e.g. `width={3}` translates to `width: var(--oat-space-3)`
@@ -59,6 +100,10 @@ export function handleResponsiveProps(
       inlineStyles[cssVarName] = propValue[breakpointKey];
     }
   }
-  // Assert CSS props type because we use CSS vars (which aren't included by default)
-  return inlineStyles as CSSProperties;
+
+  return {
+    className: classNames,
+    // Assert CSS props type because we use CSS vars (which aren't included by default)
+    style: inlineStyles as CSSProperties,
+  };
 }

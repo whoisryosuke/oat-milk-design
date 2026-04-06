@@ -8,154 +8,196 @@ import {
 
 export const responsive = stylex.create(
 {
-  layout: {
+  width: {
     width: {
       default: 'var(--width, auto)',
       [MQ.sm]: 'var(--width-sm, var(--width))',
       [MQ.md]: 'var(--width-md, var(--width-sm, var(--width)))',
       [MQ.lg]: 'var(--width-lg, var(--width-md, var(--width-sm, var(--width))))',
       [MQ.xl]: 'var(--width-xl, var(--width-lg, var(--width-md, var(--width-sm, var(--width)))))'
-    },
+    }
+  },
+  height: {
     height: {
       default: 'var(--height, auto)',
       [MQ.sm]: 'var(--height-sm, var(--height))',
       [MQ.md]: 'var(--height-md, var(--height-sm, var(--height)))',
       [MQ.lg]: 'var(--height-lg, var(--height-md, var(--height-sm, var(--height))))',
       [MQ.xl]: 'var(--height-xl, var(--height-lg, var(--height-md, var(--height-sm, var(--height)))))'
-    },
+    }
+  },
+  minWidth: {
     minWidth: {
       default: 'var(--minWidth, auto)',
       [MQ.sm]: 'var(--minWidth-sm, var(--minWidth))',
       [MQ.md]: 'var(--minWidth-md, var(--minWidth-sm, var(--minWidth)))',
       [MQ.lg]: 'var(--minWidth-lg, var(--minWidth-md, var(--minWidth-sm, var(--minWidth))))',
       [MQ.xl]: 'var(--minWidth-xl, var(--minWidth-lg, var(--minWidth-md, var(--minWidth-sm, var(--minWidth)))))'
-    },
+    }
+  },
+  minHeight: {
     minHeight: {
       default: 'var(--minHeight, auto)',
       [MQ.sm]: 'var(--minHeight-sm, var(--minHeight))',
       [MQ.md]: 'var(--minHeight-md, var(--minHeight-sm, var(--minHeight)))',
       [MQ.lg]: 'var(--minHeight-lg, var(--minHeight-md, var(--minHeight-sm, var(--minHeight))))',
       [MQ.xl]: 'var(--minHeight-xl, var(--minHeight-lg, var(--minHeight-md, var(--minHeight-sm, var(--minHeight)))))'
-    },
+    }
+  },
+  maxWidth: {
     maxWidth: {
       default: 'var(--maxWidth, auto)',
       [MQ.sm]: 'var(--maxWidth-sm, var(--maxWidth))',
       [MQ.md]: 'var(--maxWidth-md, var(--maxWidth-sm, var(--maxWidth)))',
       [MQ.lg]: 'var(--maxWidth-lg, var(--maxWidth-md, var(--maxWidth-sm, var(--maxWidth))))',
       [MQ.xl]: 'var(--maxWidth-xl, var(--maxWidth-lg, var(--maxWidth-md, var(--maxWidth-sm, var(--maxWidth)))))'
-    },
+    }
+  },
+  maxHeight: {
     maxHeight: {
       default: 'var(--maxHeight, auto)',
       [MQ.sm]: 'var(--maxHeight-sm, var(--maxHeight))',
       [MQ.md]: 'var(--maxHeight-md, var(--maxHeight-sm, var(--maxHeight)))',
       [MQ.lg]: 'var(--maxHeight-lg, var(--maxHeight-md, var(--maxHeight-sm, var(--maxHeight))))',
       [MQ.xl]: 'var(--maxHeight-xl, var(--maxHeight-lg, var(--maxHeight-md, var(--maxHeight-sm, var(--maxHeight)))))'
-    },
+    }
+  },
+  position: {
     position: {
       default: 'var(--position, auto)',
       [MQ.sm]: 'var(--position-sm, var(--position))',
       [MQ.md]: 'var(--position-md, var(--position-sm, var(--position)))',
       [MQ.lg]: 'var(--position-lg, var(--position-md, var(--position-sm, var(--position))))',
       [MQ.xl]: 'var(--position-xl, var(--position-lg, var(--position-md, var(--position-sm, var(--position)))))'
-    },
+    }
+  },
+  top: {
     top: {
       default: 'var(--top, auto)',
       [MQ.sm]: 'var(--top-sm, var(--top))',
       [MQ.md]: 'var(--top-md, var(--top-sm, var(--top)))',
       [MQ.lg]: 'var(--top-lg, var(--top-md, var(--top-sm, var(--top))))',
       [MQ.xl]: 'var(--top-xl, var(--top-lg, var(--top-md, var(--top-sm, var(--top)))))'
-    },
+    }
+  },
+  left: {
     left: {
       default: 'var(--left, auto)',
       [MQ.sm]: 'var(--left-sm, var(--left))',
       [MQ.md]: 'var(--left-md, var(--left-sm, var(--left)))',
       [MQ.lg]: 'var(--left-lg, var(--left-md, var(--left-sm, var(--left))))',
       [MQ.xl]: 'var(--left-xl, var(--left-lg, var(--left-md, var(--left-sm, var(--left)))))'
-    },
+    }
+  },
+  right: {
     right: {
       default: 'var(--right, auto)',
       [MQ.sm]: 'var(--right-sm, var(--right))',
       [MQ.md]: 'var(--right-md, var(--right-sm, var(--right)))',
       [MQ.lg]: 'var(--right-lg, var(--right-md, var(--right-sm, var(--right))))',
       [MQ.xl]: 'var(--right-xl, var(--right-lg, var(--right-md, var(--right-sm, var(--right)))))'
-    },
+    }
+  },
+  bottom: {
     bottom: {
       default: 'var(--bottom, auto)',
       [MQ.sm]: 'var(--bottom-sm, var(--bottom))',
       [MQ.md]: 'var(--bottom-md, var(--bottom-sm, var(--bottom)))',
       [MQ.lg]: 'var(--bottom-lg, var(--bottom-md, var(--bottom-sm, var(--bottom))))',
       [MQ.xl]: 'var(--bottom-xl, var(--bottom-lg, var(--bottom-md, var(--bottom-sm, var(--bottom)))))'
-    },
+    }
+  },
+  display: {
     display: {
       default: 'var(--display, auto)',
       [MQ.sm]: 'var(--display-sm, var(--display))',
       [MQ.md]: 'var(--display-md, var(--display-sm, var(--display)))',
       [MQ.lg]: 'var(--display-lg, var(--display-md, var(--display-sm, var(--display))))',
       [MQ.xl]: 'var(--display-xl, var(--display-lg, var(--display-md, var(--display-sm, var(--display)))))'
-    },
+    }
+  },
+  margin: {
     margin: {
       default: 'var(--margin, auto)',
       [MQ.sm]: 'var(--margin-sm, var(--margin))',
       [MQ.md]: 'var(--margin-md, var(--margin-sm, var(--margin)))',
       [MQ.lg]: 'var(--margin-lg, var(--margin-md, var(--margin-sm, var(--margin))))',
       [MQ.xl]: 'var(--margin-xl, var(--margin-lg, var(--margin-md, var(--margin-sm, var(--margin)))))'
-    },
+    }
+  },
+  marginLeft: {
     marginLeft: {
       default: 'var(--ml, auto)',
       [MQ.sm]: 'var(--ml-sm, var(--mx-sm, var(--ml)))',
       [MQ.md]: 'var(--ml-md, var(--mx-md, var(--ml-sm, var(--ml))))',
       [MQ.lg]: 'var(--ml-lg, var(--mx-lg, var(--ml-md, var(--ml-sm, var(--ml)))))',
       [MQ.xl]: 'var(--ml-xl, var(--mx-xl, var(--ml-lg, var(--ml-md, var(--ml-sm, var(--ml))))))'
-    },
+    }
+  },
+  marginRight: {
     marginRight: {
       default: 'var(--mr, auto)',
       [MQ.sm]: 'var(--mr-sm, var(--mx-sm, var(--mr)))',
       [MQ.md]: 'var(--mr-md, var(--mx-md, var(--mr-sm, var(--mr))))',
       [MQ.lg]: 'var(--mr-lg, var(--mx-lg, var(--mr-md, var(--mr-sm, var(--mr)))))',
       [MQ.xl]: 'var(--mr-xl, var(--mx-xl, var(--mr-lg, var(--mr-md, var(--mr-sm, var(--mr))))))'
-    },
+    }
+  },
+  marginTop: {
     marginTop: {
       default: 'var(--mt, auto)',
       [MQ.sm]: 'var(--mt-sm, var(--my-sm, var(--mt)))',
       [MQ.md]: 'var(--mt-md, var(--my-md, var(--mt-sm, var(--mt))))',
       [MQ.lg]: 'var(--mt-lg, var(--my-lg, var(--mt-md, var(--mt-sm, var(--mt)))))',
       [MQ.xl]: 'var(--mt-xl, var(--my-xl, var(--mt-lg, var(--mt-md, var(--mt-sm, var(--mt))))))'
-    },
+    }
+  },
+  marginBottom: {
     marginBottom: {
       default: 'var(--mb, auto)',
       [MQ.sm]: 'var(--mb-sm, var(--my-sm, var(--mb)))',
       [MQ.md]: 'var(--mb-md, var(--my-md, var(--mb-sm, var(--mb))))',
       [MQ.lg]: 'var(--mb-lg, var(--my-lg, var(--mb-md, var(--mb-sm, var(--mb)))))',
       [MQ.xl]: 'var(--mb-xl, var(--my-xl, var(--mb-lg, var(--mb-md, var(--mb-sm, var(--mb))))))'
-    },
+    }
+  },
+  padding: {
     padding: {
       default: 'var(--padding, auto)',
       [MQ.sm]: 'var(--padding-sm, var(--padding))',
       [MQ.md]: 'var(--padding-md, var(--padding-sm, var(--padding)))',
       [MQ.lg]: 'var(--padding-lg, var(--padding-md, var(--padding-sm, var(--padding))))',
       [MQ.xl]: 'var(--padding-xl, var(--padding-lg, var(--padding-md, var(--padding-sm, var(--padding)))))'
-    },
+    }
+  },
+  paddingLeft: {
     paddingLeft: {
       default: 'var(--pl, auto)',
       [MQ.sm]: 'var(--pl-sm, var(--px-sm, var(--pl)))',
       [MQ.md]: 'var(--pl-md, var(--px-md, var(--pl-sm, var(--pl))))',
       [MQ.lg]: 'var(--pl-lg, var(--px-lg, var(--pl-md, var(--pl-sm, var(--pl)))))',
       [MQ.xl]: 'var(--pl-xl, var(--px-xl, var(--pl-lg, var(--pl-md, var(--pl-sm, var(--pl))))))'
-    },
+    }
+  },
+  paddingRight: {
     paddingRight: {
       default: 'var(--pr, auto)',
       [MQ.sm]: 'var(--pr-sm, var(--px-sm, var(--pr)))',
       [MQ.md]: 'var(--pr-md, var(--px-md, var(--pr-sm, var(--pr))))',
       [MQ.lg]: 'var(--pr-lg, var(--px-lg, var(--pr-md, var(--pr-sm, var(--pr)))))',
       [MQ.xl]: 'var(--pr-xl, var(--px-xl, var(--pr-lg, var(--pr-md, var(--pr-sm, var(--pr))))))'
-    },
+    }
+  },
+  paddingTop: {
     paddingTop: {
       default: 'var(--pt, auto)',
       [MQ.sm]: 'var(--pt-sm, var(--py-sm, var(--pt)))',
       [MQ.md]: 'var(--pt-md, var(--py-md, var(--pt-sm, var(--pt))))',
       [MQ.lg]: 'var(--pt-lg, var(--py-lg, var(--pt-md, var(--pt-sm, var(--pt)))))',
       [MQ.xl]: 'var(--pt-xl, var(--py-xl, var(--pt-lg, var(--pt-md, var(--pt-sm, var(--pt))))))'
-    },
+    }
+  },
+  paddingBottom: {
     paddingBottom: {
       default: 'var(--pb, auto)',
       [MQ.sm]: 'var(--pb-sm, var(--py-sm, var(--pb)))',
@@ -164,7 +206,7 @@ export const responsive = stylex.create(
       [MQ.xl]: 'var(--pb-xl, var(--py-xl, var(--pb-lg, var(--pb-md, var(--pb-sm, var(--pb))))))'
     }
   },
-  typography: {
+  fontSize: {
     fontSize: {
       default: 'var(--fontSize, auto)',
       [MQ.sm]: 'var(--fontSize-sm, var(--fontSize))',
