@@ -152,9 +152,9 @@ import {
   BREAKPOINT_MEDIA_QUERIES_MAP as MQ,
 } from "../variables/breakpoints.stylex";
 
-export const responsive = stylex.create(`;
+`;
 
-const footer = ");\n";
+const footer = "\n";
 
 function serialize(obj: any, indent = 2) {
   return JSON.stringify(obj, null, indent)
@@ -162,8 +162,16 @@ function serialize(obj: any, indent = 2) {
     .replace(/"/g, "'"); // use single quotes for values
 }
 
+const content = Object.entries(styleObj).map(([styleKey, styleValues]) => {
+  const styleKeyCapitalized =
+    styleKey.charAt(0).toLocaleUpperCase() + styleKey.slice(1);
+  return `export const responsive${styleKeyCapitalized} = stylex.create(
+    ${serialize(styleValues, 2)}
+  );\n`;
+});
+
 const output = `${header}
-${serialize(styleObj, 2)}
+${content.join("\n")}
 ${footer}`;
 
 console.log(output);
