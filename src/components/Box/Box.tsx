@@ -16,7 +16,7 @@ const styles = stylex.create({
   },
 });
 
-type Props = {
+export type BoxProps = {
   // Responsive props
   // Layout
   width?: ResponsiveStyleProp<CSSProperties["width"]>;
@@ -34,6 +34,7 @@ type Props = {
   // Flex
   flex?: ResponsiveStyleProp<CSSProperties["flex"]>;
   flexDirection?: ResponsiveStyleProp<CSSProperties["flexDirection"]>;
+  flexWrap?: ResponsiveStyleProp<CSSProperties["flexWrap"]>;
   justifyContent?: ResponsiveStyleProp<CSSProperties["justifyContent"]>;
   alignItems?: ResponsiveStyleProp<CSSProperties["alignItems"]>;
   gap?: ResponsiveStyleProp<CSSProperties["gap"]>;
@@ -75,6 +76,7 @@ const Box = ({
   bottom,
   flex,
   flexDirection,
+  flexWrap,
   justifyContent,
   alignItems,
   gap,
@@ -94,7 +96,7 @@ const Box = ({
   className,
   style,
   ...props
-}: PropsWithChildren<Props>) => {
+}: PropsWithChildren<BoxProps>) => {
   const { className: inlineClass, style: inlineStyles } = handleResponsiveProps(
     {
       width,
@@ -111,6 +113,7 @@ const Box = ({
       bottom,
       flex,
       flexDirection,
+      flexWrap,
       justifyContent,
       alignItems,
       gap,
