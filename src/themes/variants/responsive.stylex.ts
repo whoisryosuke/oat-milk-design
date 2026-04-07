@@ -224,6 +224,15 @@ export const responsive = stylex.create(
       [MQ.xl]: 'var(--flexDirection-xl, var(--flexDirection-lg, var(--flexDirection-md, var(--flexDirection-sm, var(--flexDirection)))))'
     }
   },
+  flexWrap: {
+    flexWrap: {
+      default: 'var(--flexWrap, auto)',
+      [MQ.sm]: 'var(--flexWrap-sm, var(--flexWrap))',
+      [MQ.md]: 'var(--flexWrap-md, var(--flexWrap-sm, var(--flexWrap)))',
+      [MQ.lg]: 'var(--flexWrap-lg, var(--flexWrap-md, var(--flexWrap-sm, var(--flexWrap))))',
+      [MQ.xl]: 'var(--flexWrap-xl, var(--flexWrap-lg, var(--flexWrap-md, var(--flexWrap-sm, var(--flexWrap)))))'
+    }
+  },
   justifyContent: {
     justifyContent: {
       default: 'var(--justifyContent, auto)',

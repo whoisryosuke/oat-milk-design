@@ -70,6 +70,7 @@ const layoutProps = [
   // Flex
   "flex",
   "flexDirection",
+  "flexWrap",
   "justifyContent",
   // "alignContent",
   // "justifyItems",
