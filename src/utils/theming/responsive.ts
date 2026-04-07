@@ -43,6 +43,27 @@ export type StyleProp =
   | keyof typeof responsive
   | keyof typeof CSS_SHORTHAND_MAP;
 
+export function getTokenForProp(
+  /**
+   * CSS props (e.g. width, height, etc)
+   */
+  prop: string,
+  /**
+   * User value (could be token "key" or raw CSS value)
+   */
+  value: string | Record<string, any>,
+) {
+  const propToToken =
+    prop in PROP_TO_TOKEN_MAP
+      ? //@ts-ignore - we literally check right above
+        PROP_TO_TOKEN_MAP[prop]
+      : PROP_TO_TOKEN_MAP.default;
+  const tokenName = `--oat-${propToToken.name}-${value}`;
+  const propValue = tokenName in propToToken.vars ? `var(${tokenName})` : value;
+
+  return propValue;
+}
+
 export function handleResponsiveProps(
   props: Partial<Record<StyleProp, ResponsiveStyleProp<any> | any | undefined>>,
 ) {
@@ -76,14 +97,7 @@ export function handleResponsiveProps(
 
     // Check if prop value exists as design token
     // e.g. `width={3}` translates to `width: var(--oat-space-3)`
-    const propToToken =
-      prop in PROP_TO_TOKEN_MAP
-        ? //@ts-ignore - we literally check right above
-          PROP_TO_TOKEN_MAP[prop]
-        : PROP_TO_TOKEN_MAP.default;
-    const tokenName = `--oat-${propToToken.name}-${props[prop]}`;
-    const propValue =
-      tokenName in propToToken.vars ? `var(${tokenName})` : props[prop];
+    const propValue = getTokenForProp(prop, props[prop]);
 
     // Not responsive? Just pass it as a regular var
     if (!isObject(propValue) && !Array.isArray(propValue)) {
@@ -93,6 +107,7 @@ export function handleResponsiveProps(
     }
 
     // Loop over each responsive breakpoint item
+    // @ts-ignore - We're alright, we check above but you'd never know TS.
     for (const breakpoint in propValue) {
       // We generate a CSS class name for each breakpoint(e.g. `--width-md`)
       // Default breakpoint has no suffix (e.g. `--width`)
@@ -101,7 +116,8 @@ export function handleResponsiveProps(
       const breakpointVar = breakpoint == "default" ? "" : `-${breakpoint}`;
       const cssVarName = `--${prop}${breakpointVar}`;
 
-      inlineStyles[cssVarName] = propValue[breakpointKey];
+      const breakpointValue = getTokenForProp(prop, propValue[breakpointKey]);
+      inlineStyles[cssVarName] = breakpointValue;
     }
   }
 
