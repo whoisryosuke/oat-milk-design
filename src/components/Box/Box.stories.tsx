@@ -137,14 +137,20 @@ export const AllVariants: Story = {
 };
 
 // Responsive prop stories
-export const Width: Story = {
-  args: { width: "200px", children: "Width 200px" },
-  name: "Width (200 px)",
+export const ResponsiveWidth: Story = {
+  args: {
+    width: {
+      default: "200px",
+      sm: "420px",
+      md: "640px",
+      lg: "860px",
+      xl: "1080px",
+    },
+    children: "Responsive Width",
+  },
 };
-export const Height: Story = {
-  args: { height: "150px", children: "Height 150px" },
-  name: "Height (150 px)",
-};
+// Removed duplicate Width story and consolidated variants
+
 export const MinWidth: Story = {
   args: { minWidth: "100px", children: "Min Width 100px" },
   name: "Min Width (100 px)",
@@ -176,3 +182,40 @@ export const PositionedBox: Story = {
 //   args: { style: { backgroundColor: "#f0e68c" }, width: "120px", height: "80px", children: "Styled" },
 //   name: "Custom Inline Style",
 // };
+
+export const ResponsivePaddingShorthand: Story = {
+  args: {
+    px: {
+      default: 1,
+      lg: 3,
+    },
+    children: "Responsive Padding Shorthand",
+  },
+  name: "Responsive Padding Shorthand",
+};
+
+export const ResponsivePaddingShorthandStressTest: Story = {
+  args: {
+    px: {
+      default: 1,
+      lg: 3,
+    },
+    pr: {
+      default: 2,
+      lg: 4,
+    },
+    children: "Responsive Padding Shorthand Stress Test",
+  },
+  name: "Responsive Padding Shorthand Stress Test",
+};
+
+export const ResponsiveFlex: Story = {
+  args: {
+    flex: {
+      default: 1,
+      lg: 3,
+    },
+    children: "Responsive Flex",
+  },
+  name: "Responsive Flex",
+};

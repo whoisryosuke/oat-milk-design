@@ -3,7 +3,10 @@ import * as stylex from "@stylexjs/stylex";
 import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
 import { responsiveLayout } from "../../themes/variants/responsive.stylex";
 import { handleResponsiveProps } from "@/utils/theming/responsive";
-import { type SpaceProp } from "../../themes/variables/spacing.stylex";
+import {
+  SpaceRamp,
+  type SpaceProp,
+} from "../../themes/variables/spacing.stylex";
 import cx from "classnames";
 
 const styles = stylex.create({
@@ -15,6 +18,7 @@ const styles = stylex.create({
 
 type Props = {
   // Responsive props
+  // Layout
   width?: ResponsiveStyleProp<CSSProperties["width"]>;
   height?: ResponsiveStyleProp<CSSProperties["height"]>;
   minWidth?: ResponsiveStyleProp<CSSProperties["minWidth"]>;
@@ -27,19 +31,29 @@ type Props = {
   left?: ResponsiveStyleProp<CSSProperties["left"]>;
   right?: ResponsiveStyleProp<CSSProperties["right"]>;
   bottom?: ResponsiveStyleProp<CSSProperties["bottom"]>;
+  // Flex
+  flex?: ResponsiveStyleProp<CSSProperties["flex"]>;
+  flexDirection?: ResponsiveStyleProp<CSSProperties["flexDirection"]>;
+  justifyContent?: ResponsiveStyleProp<CSSProperties["justifyContent"]>;
+  alignItems?: ResponsiveStyleProp<CSSProperties["alignItems"]>;
+  gap?: ResponsiveStyleProp<CSSProperties["gap"]>;
 
   // Utility props
   // Margin
-  ml?: SpaceProp;
-  mr?: SpaceProp;
-  mt?: SpaceProp;
-  mb?: SpaceProp;
+  ml?: ResponsiveStyleProp<SpaceProp>;
+  mr?: ResponsiveStyleProp<SpaceProp>;
+  mt?: ResponsiveStyleProp<SpaceProp>;
+  mb?: ResponsiveStyleProp<SpaceProp>;
+  mx?: ResponsiveStyleProp<SpaceProp>;
+  my?: ResponsiveStyleProp<SpaceProp>;
 
   // Padding
-  pl?: SpaceProp;
-  pr?: SpaceProp;
-  pt?: SpaceProp;
-  pb?: SpaceProp;
+  pl?: ResponsiveStyleProp<SpaceProp>;
+  pr?: ResponsiveStyleProp<SpaceProp>;
+  pt?: ResponsiveStyleProp<SpaceProp>;
+  pb?: ResponsiveStyleProp<SpaceProp>;
+  px?: ResponsiveStyleProp<SpaceProp>;
+  py?: ResponsiveStyleProp<SpaceProp>;
 
   // General styles
   className?: string;
@@ -59,14 +73,23 @@ const Box = ({
   left,
   right,
   bottom,
+  flex,
+  flexDirection,
+  justifyContent,
+  alignItems,
+  gap,
   ml,
   mr,
   mt,
   mb,
+  mx,
+  my,
   pl,
   pr,
   pt,
   pb,
+  px,
+  py,
   children,
   className,
   style,
@@ -86,14 +109,23 @@ const Box = ({
       left,
       right,
       bottom,
+      flex,
+      flexDirection,
+      justifyContent,
+      alignItems,
+      gap,
       ml,
       mr,
       mt,
       mb,
+      mx,
+      my,
       pl,
       pr,
       pt,
       pb,
+      px,
+      py,
     },
   );
   const sx = stylex.props(styles.box, ...inlineClass, style);

@@ -6,6 +6,17 @@ const breakpointKeys = Object.keys(
   BREAKPOINT_MEDIA_QUERIES,
 ) as (keyof typeof BREAKPOINT_MEDIA_QUERIES)[];
 
+const CSS_SHORTHAND_TO_SHORTHAND = {
+  ml: "mx",
+  mr: "mx",
+  mt: "my",
+  mb: "my",
+  pl: "px",
+  pr: "px",
+  pt: "py",
+  pb: "py",
+};
+
 const CSS_SHORTHAND_IGNORE = ["mx", "my", "px", "py"];
 
 const CSS_SHORTHAND_MAP = {
@@ -56,17 +67,32 @@ const layoutProps = [
   "pb",
   "px",
   "py",
+  // Flex
+  "flex",
+  "flexDirection",
+  "justifyContent",
+  // "alignContent",
+  // "justifyItems",
+  "alignItems",
+  "gap",
 ];
 
 // Typography
 const typographyProps = ["fontSize"];
 
-function generateFallbackVars(prop: string, breakpoints: string[]) {
+function generateFallbackVars(
+  prop: string,
+  breakpoints: string[],
+  backup?: string,
+) {
   return breakpoints.reduce((merge, item) => {
     // Handle first case
-    if (merge == "") return `var(--${prop})`;
+    if (merge == "")
+      return backup ? `var(--${prop}, var(--${backup}))` : `var(--${prop})`;
     // Nest merged items as CSS var fallback
-    return `var(--${prop}-${item}, ${merge})`;
+    return backup
+      ? `var(--${prop}-${item}, var(--${backup}-${item}, ${merge}))`
+      : `var(--${prop}-${item}, ${merge})`;
   }, "");
 }
 
@@ -96,6 +122,7 @@ function generateStyleDefs(styleName: string, props: string[]) {
       const fallbackVars = generateFallbackVars(
         prop,
         breakpointKeys.slice(0, bpIndex),
+        prop in CSS_SHORTHAND_TO_SHORTHAND && CSS_SHORTHAND_TO_SHORTHAND[prop],
       );
 
       // Handle combined shorthand cases

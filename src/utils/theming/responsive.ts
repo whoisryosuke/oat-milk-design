@@ -29,6 +29,10 @@ const CSS_SHORTHAND_MAP = {
 const PROP_TO_TOKEN_MAP = {
   fontSize: { name: "fontSize", vars: fontSizes },
   default: { name: "space", vars: space },
+  // Since we auto grab tokens - and default to space tokens,
+  // edge case for flex prop which get confused for tokens.
+  // e.g. `flex={1}` is valid flex - but might become `--oat-space-1`
+  flex: { name: "", vars: {} },
 };
 
 const isObject = (val: any) => {
