@@ -6,15 +6,6 @@ import Box from "../Box/Box";
 const meta = {
   component: Stack,
   argTypes: {
-    centered: {
-      control: "boolean",
-    },
-    wrap: {
-      control: "boolean",
-    },
-    vertical: {
-      control: "boolean",
-    },
     gap: {
       control: "select",
       options: [0, 1, 2, 3, 4, 5],
@@ -31,15 +22,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Horizontal = {
   args: {
-    centered: false,
-    wrap: false,
-    vertical: false,
     gap: 2,
     children: (
       <>
-        <Box label="Item 1" />
-        <Box label="Item 2" />
-        <Box label="Item 3" />
+        <Box>Item 1</Box>
+        <Box>Item 2</Box>
+        <Box>Item 3</Box>
       </>
     ),
   },
@@ -47,15 +35,13 @@ export const Horizontal = {
 
 export const Vertical = {
   args: {
-    centered: false,
-    wrap: false,
-    vertical: true,
+    flexDirection: "column",
     gap: 2,
     children: (
       <>
-        <Box label="Item 1" />
-        <Box label="Item 2" />
-        <Box label="Item 3" />
+        <Box>Item 1</Box>
+        <Box>Item 2</Box>
+        <Box>Item 3</Box>
       </>
     ),
   },
@@ -63,14 +49,14 @@ export const Vertical = {
 
 export const Centered = {
   args: {
-    centered: true,
-    wrap: false,
-    vertical: false,
+    flex: 1,
+    justifyContent: "center",
     gap: 2,
     children: (
       <>
-        <Box label="Item 1" />
-        <Box label="Item 2" />
+        <Box>Item 1</Box>
+        <Box>Item 2</Box>
+        <Box>Item 3</Box>
       </>
     ),
   },
@@ -78,17 +64,14 @@ export const Centered = {
 
 export const Wrapped = {
   args: {
-    centered: false,
-    wrap: true,
-    vertical: false,
+    width: "100px",
+    flexWrap: "wrap",
     gap: 2,
     children: (
       <>
-        <Box label="Item 1" />
-        <Box label="Item 2" />
-        <Box label="Item 3" />
-        <Box label="Item 4" />
-        <Box label="Item 5" />
+        <Box width="100px">Item 1</Box>
+        <Box width="100px">Item 2</Box>
+        <Box width="100px">Item 3</Box>
       </>
     ),
   },
@@ -96,15 +79,12 @@ export const Wrapped = {
 
 export const GapVariants = {
   args: {
-    centered: false,
-    wrap: false,
-    vertical: false,
     gap: 4,
     children: (
       <>
-        <Box label="Item 1" />
-        <Box label="Item 2" />
-        <Box label="Item 3" />
+        <Box>Item 1</Box>
+        <Box>Item 2</Box>
+        <Box>Item 3</Box>
       </>
     ),
   },
