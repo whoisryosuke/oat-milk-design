@@ -35,7 +35,7 @@ const Container = ({
     CONTAINER_PROP_TO_TOKEN,
     containerStyles,
   );
-  const sx = stylex.props(inlineClass, style);
+  const sx = stylex.props(inlineClass);
   return (
     <Box
       {...props}
@@ -43,6 +43,7 @@ const Container = ({
       style={{
         ...sx.style,
         ...inlineStyles,
+        ...style,
       }}
     >
       {children}

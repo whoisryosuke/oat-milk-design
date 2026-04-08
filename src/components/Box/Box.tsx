@@ -1,4 +1,4 @@
-import React, { CSSProperties, PropsWithChildren } from "react";
+import React, { CSSProperties, ElementType, PropsWithChildren } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
 import {
@@ -63,11 +63,13 @@ export type BoxProps = {
   py?: ResponsiveStyleProp<SpaceProp>;
 
   // General styles
+  as?: ElementType;
   className?: string;
-  style?: stylex.StyleXStyles;
+  style?: CSSProperties;
 };
 
 const Box = ({
+  // Responsive props
   width,
   height,
   minWidth,
@@ -98,11 +100,14 @@ const Box = ({
   pb,
   px,
   py,
+  // Generic props
+  as: UserComponent,
   children,
   className,
   style,
   ...props
 }: PropsWithChildren<BoxProps>) => {
+  const Component = UserComponent ?? "div";
   const { className: inlineClass, style: inlineStyles } = handleResponsiveProps(
     {
       width,
@@ -139,18 +144,19 @@ const Box = ({
     LAYOUT_PROP_TO_TOKEN,
     responsive,
   );
-  const sx = stylex.props(styles.box, ...inlineClass, style);
+  const sx = stylex.props(styles.box, ...inlineClass);
   return (
-    <div
+    <Component
       {...props}
       className={cx(sx.className, inlineClass, className)}
       style={{
         ...sx.style,
         ...inlineStyles,
+        ...style,
       }}
     >
       {children}
-    </div>
+    </Component>
   );
 };
 
