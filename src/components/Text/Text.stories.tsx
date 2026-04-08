@@ -21,7 +21,15 @@ const meta: Meta<typeof Text> = {
       options: ["p", "label", "h1"],
       description: "Element type to render",
     },
-    fontSize: { control: "radio", description: "Text size variant" },
+    fontSize: { control: "text", description: "Text size variant" },
+    fontWeight: {
+      control: "select",
+      options: ["bold", "normal"],
+      description: "Font weight",
+      table: { defaultValue: { summary: "bold" } },
+    },
+    textAlign: { control: "text", description: "Text alignment" },
+    textWrap: { control: "text", description: "Text wrapping" },
     variant: { control: "select", description: "Visual style variant" },
     style: { action: "styleUpdated" },
   },
@@ -51,5 +59,58 @@ export const Label: Story = {
     as: "label",
     variant: "label",
     children: "This is a label.",
+  },
+};
+
+// Default prop values story
+export const DefaultProps: Story = {
+  args: {
+    as: "p",
+    fontSize: "16px",
+    fontWeight: "bold",
+    textAlign: "left",
+    textWrap: "normal",
+    variant: "p",
+    children: "Default prop values.",
+  },
+};
+
+// Responsive fontWeight story
+export const ResponsiveFontWeight: Story = {
+  args: {
+    as: "p",
+    fontWeight: { default: "bold", lg: "normal" },
+    variant: "p",
+    children: "Responsive font weight.",
+  },
+};
+
+// Responsive textAlign story
+export const ResponsiveTextAlign: Story = {
+  args: {
+    as: "p",
+    textAlign: { default: "left", md: "center" },
+    variant: "p",
+    children: "Responsive text align.",
+  },
+};
+
+// Responsive fontSize story
+export const ResponsiveFontSize: Story = {
+  args: {
+    as: "p",
+    fontSize: { default: "14px", lg: "18px" },
+    variant: "p",
+    children: "Responsive font size.",
+  },
+};
+
+// Responsive textWrap story
+export const ResponsiveTextWrap: Story = {
+  args: {
+    as: "p",
+    textWrap: { default: "normal", sm: "wrap" },
+    variant: "p",
+    children: "Responsive text wrap.",
   },
 };
