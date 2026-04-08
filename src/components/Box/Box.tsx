@@ -2,7 +2,10 @@ import React, { CSSProperties, PropsWithChildren } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
 import { responsiveLayout } from "../../themes/variants/responsive.stylex";
-import { handleResponsiveProps } from "@/utils/theming/responsive";
+import {
+  handleResponsiveProps,
+  LAYOUT_PROP_TO_TOKEN,
+} from "@/utils/theming/responsive";
 import {
   SpaceRamp,
   type SpaceProp,
@@ -130,6 +133,7 @@ const Box = ({
       px,
       py,
     },
+    LAYOUT_PROP_TO_TOKEN,
   );
   const sx = stylex.props(styles.box, ...inlineClass, style);
   return (

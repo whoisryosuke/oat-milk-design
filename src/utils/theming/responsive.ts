@@ -6,6 +6,7 @@ import {
 import { space } from "../../themes/variables/spacing.stylex";
 import { fontSizes } from "../../themes/variables/typography.stylex";
 import { responsive } from "../../themes/variants/responsive.stylex";
+import { StyleXStyles, VarGroup } from "@stylexjs/stylex";
 
 const CSS_SHORTHAND_MAP = {
   ml: [responsive.marginLeft],
@@ -22,18 +23,28 @@ const CSS_SHORTHAND_MAP = {
   py: [responsive.paddingTop, responsive.paddingBottom],
 };
 
+export type PropToTokenMapItem = {
+  name: string;
+  vars: any;
+};
+export type PropToTokenMap = Record<string, PropToTokenMapItem>;
+
+// Helpers that map style props to design tokens
 /**
  * Maps prop names to their design tokens.
  * Any `space` token is considered default (to save on space)
  */
-const PROP_TO_TOKEN_MAP = {
-  fontSize: { name: "fontSize", vars: fontSizes },
+export const LAYOUT_PROP_TO_TOKEN = {
   default: { name: "space", vars: space },
   // Since we auto grab tokens - and default to space tokens,
   // edge case for flex prop which get confused for tokens.
   // e.g. `flex={1}` is valid flex - but might become `--oat-space-1`
   flex: { name: "", vars: {} },
-};
+} satisfies Record<string, PropToTokenMapItem>;
+
+export const TEXT_PROP_TO_TOKEN = {
+  fontSize: { name: "fontSize", vars: fontSizes },
+} satisfies Record<string, PropToTokenMapItem>;
 
 const isObject = (val: any) => {
   return val !== null && typeof val === "object" && !Array.isArray(val);
@@ -52,12 +63,9 @@ export function getTokenForProp(
    * User value (could be token "key" or raw CSS value)
    */
   value: string | Record<string, any>,
+  tokenMap: PropToTokenMap,
 ) {
-  const propToToken =
-    prop in PROP_TO_TOKEN_MAP
-      ? //@ts-ignore - we literally check right above
-        PROP_TO_TOKEN_MAP[prop]
-      : PROP_TO_TOKEN_MAP.default;
+  const propToToken = prop in tokenMap ? tokenMap[prop] : tokenMap.default;
   const tokenName = `--oat-${propToToken.name}-${value}`;
   const propValue = tokenName in propToToken.vars ? `var(${tokenName})` : value;
 
@@ -66,6 +74,7 @@ export function getTokenForProp(
 
 export function handleResponsiveProps(
   props: Partial<Record<StyleProp, ResponsiveStyleProp<any> | any | undefined>>,
+  tokenMap: PropToTokenMap,
 ) {
   // Generate inline styles (aka CSS vars)
   const inlineStyles: Record<string, any> = {};
@@ -87,6 +96,7 @@ export function handleResponsiveProps(
       prop in responsive
         ? [responsive[prop as keyof typeof responsive]]
         : undefined;
+    // Because shorthand values require 2 classes, we check for those first
     const className =
       prop in CSS_SHORTHAND_MAP
         ? CSS_SHORTHAND_MAP[prop as keyof typeof CSS_SHORTHAND_MAP]
@@ -97,7 +107,7 @@ export function handleResponsiveProps(
 
     // Check if prop value exists as design token
     // e.g. `width={3}` translates to `width: var(--oat-space-3)`
-    const propValue = getTokenForProp(prop, props[prop]);
+    const propValue = getTokenForProp(prop, props[prop], tokenMap);
 
     // Not responsive? Just pass it as a regular var
     if (!isObject(propValue) && !Array.isArray(propValue)) {
@@ -116,7 +126,11 @@ export function handleResponsiveProps(
       const breakpointVar = breakpoint == "default" ? "" : `-${breakpoint}`;
       const cssVarName = `--${prop}${breakpointVar}`;
 
-      const breakpointValue = getTokenForProp(prop, propValue[breakpointKey]);
+      const breakpointValue = getTokenForProp(
+        prop,
+        propValue[breakpointKey],
+        tokenMap,
+      );
       inlineStyles[cssVarName] = breakpointValue;
     }
   }
