@@ -3,71 +3,81 @@ import { fontSizes, fontWeights } from "../variables/typography.stylex";
 
 export const fontSizeStyles = create({
   "0": {
-    fontSize: fontSizes[0],
+    fontSize: fontSizes["--oat-font-size-0"],
   },
   "1": {
-    fontSize: fontSizes[1],
+    fontSize: fontSizes["--oat-font-size-1"],
   },
   "2": {
-    fontSize: fontSizes[2],
+    fontSize: fontSizes["--oat-font-size-2"],
   },
   "3": {
-    fontSize: fontSizes[3],
+    fontSize: fontSizes["--oat-font-size-3"],
   },
   "4": {
-    fontSize: fontSizes[4],
+    fontSize: fontSizes["--oat-font-size-4"],
   },
   "5": {
-    fontSize: fontSizes[5],
+    fontSize: fontSizes["--oat-font-size-5"],
   },
   "6": {
-    fontSize: fontSizes[6],
+    fontSize: fontSizes["--oat-font-size-6"],
   },
   "7": {
-    fontSize: fontSizes[7],
+    fontSize: fontSizes["--oat-font-size-7"],
   },
   "8": {
-    fontSize: fontSizes[8],
+    fontSize: fontSizes["--oat-font-size-8"],
   },
 });
 
 export const textStyles = create({
   billboard: {
-    fontSize: fontSizes["8"],
-    fontWeight: fontWeights.bold,
+    fontSize: fontSizes["--oat-font-size-8"],
+    fontWeight: fontWeights["--oat-font-weight-bold"],
+    lineHeight: 1,
   },
   title: {
-    fontSize: fontSizes["7"],
-    fontWeight: fontWeights.bold,
+    fontSize: fontSizes["--oat-font-size-7"],
+    fontWeight: fontWeights["--oat-font-weight-bold"],
+    lineHeight: 1,
   },
   h1: {
-    fontSize: fontSizes["6"],
-    fontWeight: fontWeights.bold,
+    fontSize: fontSizes["--oat-font-size-6"],
+    fontWeight: fontWeights["--oat-font-weight-bold"],
+    lineHeight: 1,
   },
   h2: {
-    fontSize: fontSizes["5"],
-    fontWeight: fontWeights.bold,
+    fontSize: fontSizes["--oat-font-size-5"],
+    fontWeight: fontWeights["--oat-font-weight-bold"],
+    lineHeight: 1,
   },
   h3: {
-    fontSize: fontSizes["4"],
-    fontWeight: fontWeights.bold,
+    fontSize: fontSizes["--oat-font-size-4"],
+    fontWeight: fontWeights["--oat-font-weight-bold"],
+    lineHeight: 1,
   },
   h4: {
-    fontSize: fontSizes["3"],
-    fontWeight: fontWeights.bold,
+    fontSize: fontSizes["--oat-font-size-3"],
+    fontWeight: fontWeights["--oat-font-weight-bold"],
+    lineHeight: 1,
   },
   h5: {
-    fontSize: fontSizes["2"],
-    fontWeight: fontWeights.bold,
+    fontSize: fontSizes["--oat-font-size-2"],
+    fontWeight: fontWeights["--oat-font-weight-bold"],
+    lineHeight: 1,
   },
   h6: {
-    fontSize: fontSizes["1"],
-    fontWeight: fontWeights.bold,
+    fontSize: fontSizes["--oat-font-size-1"],
+    fontWeight: fontWeights["--oat-font-weight-bold"],
+    lineHeight: 1,
   },
   p: {
-    fontSize: fontSizes["1"],
+    fontSize: fontSizes["--oat-font-size-1"],
+    lineHeight: 1.5,
   },
   label: {
-    fontSize: fontSizes["0"],
+    fontSize: fontSizes["--oat-font-size-0"],
+    lineHeight: 1.5,
   },
 });

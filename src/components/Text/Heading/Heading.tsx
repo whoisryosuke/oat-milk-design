@@ -1,21 +1,24 @@
 import { PropsWithChildren } from "react";
-import Text, { TextProps } from "../Text";
-import { TEXT_STYLES } from "../../../themes/tokens";
+import Text, { type TextProps } from "../Text";
+import { type TextStyles } from "../../../themes/tokens";
+import { fonts } from "../../../themes/variables/typography.stylex";
+import * as stylex from "@stylexjs/stylex";
 
-type TextStyles = keyof typeof TEXT_STYLES;
+const styles = stylex.create({
+  heading: {
+    fontFamily: fonts.heading,
+  },
+});
+
 type Props = TextProps & {
-  type: TextStyles;
+  type: Exclude<TextStyles, "p" | "label">;
 };
 
 const Heading = ({ type = "h1", ...props }: PropsWithChildren<Props>) => {
   const element = type == "billboard" ? "h1" : type;
+  const sx = stylex.props(styles.heading);
   return (
-    <Text
-      as={element}
-      fontSize={`${TEXT_STYLES[type]}px`}
-      lineHeight={`${TEXT_STYLES[type] * 1.5}px`}
-      {...props}
-    />
+    <Text as={element} className={sx.className} variant={type} {...props} />
   );
 };
 

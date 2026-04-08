@@ -1,4 +1,4 @@
-import { defineVars } from "@stylexjs/stylex";
+import { defineConsts, defineVars } from "@stylexjs/stylex";
 
 export const fonts = defineVars({
   body: `'IBM Plex Mono', 'Inter Tight', Helvetiva Neue, Helvetica, Arial, sans-serif`,
@@ -7,11 +7,11 @@ export const fonts = defineVars({
 });
 
 export const fontWeights = defineVars({
-  medium: 500,
-  bold: 700,
+  "--oat-font-weight-medium": 400,
+  "--oat-font-weight-bold": 700,
 });
 
-export const fontSizeBase = {
+export const fontSizeBase = defineConsts({
   0: 12,
   1: 14,
   2: 16,
@@ -21,16 +21,16 @@ export const fontSizeBase = {
   6: 48,
   7: 64,
   8: 96,
-};
+});
 
 export const fontSizes = defineVars({
-  0: `${fontSizeBase[0]}px`,
-  1: `${fontSizeBase[1]}px`,
-  2: `${fontSizeBase[2]}px`,
-  3: `${fontSizeBase[3]}px`,
-  4: `${fontSizeBase[4]}px`,
-  5: `${fontSizeBase[5]}px`,
-  6: `${fontSizeBase[6]}px`,
-  7: `${fontSizeBase[7]}px`,
-  8: `${fontSizeBase[8]}px`,
+  "--oat-font-size-0": `${fontSizeBase[0]}px`,
+  "--oat-font-size-1": `${fontSizeBase[1]}px`,
+  "--oat-font-size-2": `${fontSizeBase[2]}px`,
+  "--oat-font-size-3": `${fontSizeBase[3]}px`,
+  "--oat-font-size-4": `${fontSizeBase[4]}px`,
+  "--oat-font-size-5": `${fontSizeBase[5]}px`,
+  "--oat-font-size-6": `${fontSizeBase[6]}px`,
+  "--oat-font-size-7": `${fontSizeBase[7]}px`,
+  "--oat-font-size-8": `${fontSizeBase[8]}px`,
 });

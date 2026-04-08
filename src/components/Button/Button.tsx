@@ -7,7 +7,7 @@ import { fonts, fontWeights } from "../../themes/variables/typography.stylex";
 const styles = stylex.create({
   container: {
     fontFamily: fonts.body,
-    fontWeight: fontWeights.bold,
+    fontWeight: fontWeights["--oat-font-weight-bold"],
     color: colors["--oat-mauve-12"],
     backgroundColor: colors["--oat-mauve-2"],
     padding: space["--oat-space-4"],

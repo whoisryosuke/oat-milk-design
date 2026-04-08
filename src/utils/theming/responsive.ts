@@ -4,7 +4,10 @@ import {
   ResponsiveStyleProp,
 } from "../../themes/variables/breakpoints.stylex";
 import { space } from "../../themes/variables/spacing.stylex";
-import { fontSizes } from "../../themes/variables/typography.stylex";
+import {
+  fontSizes,
+  fontWeights,
+} from "../../themes/variables/typography.stylex";
 import { responsive } from "../../themes/variants/responsive.stylex";
 
 const CSS_SHORTHAND_MAP = {
@@ -42,7 +45,8 @@ export const LAYOUT_PROP_TO_TOKEN = {
 } satisfies Record<string, PropToTokenMapItem>;
 
 export const TEXT_PROP_TO_TOKEN = {
-  fontSize: { name: "fontSize", vars: fontSizes },
+  fontWeight: { name: "font-weight", vars: fontWeights },
+  default: { name: "font-size", vars: fontSizes },
 } satisfies Record<string, PropToTokenMapItem>;
 
 const isObject = (val: any) => {

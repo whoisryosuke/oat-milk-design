@@ -41,7 +41,6 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     as: "p",
-    variant: "p",
     children: "This is a paragraph.",
   },
 };
@@ -49,7 +48,6 @@ export const Default: Story = {
 export const Heading: Story = {
   args: {
     as: "h1",
-    variant: "h1",
     children: "This is a heading.",
   },
 };
@@ -57,7 +55,6 @@ export const Heading: Story = {
 export const Label: Story = {
   args: {
     as: "label",
-    variant: "label",
     children: "This is a label.",
   },
 };
@@ -111,6 +108,24 @@ export const ResponsiveTextWrap: Story = {
     as: "p",
     textWrap: { default: "normal", sm: "wrap" },
     variant: "p",
+    children: "Responsive text wrap.",
+  },
+};
+
+// Responsive fontSize story with design tokens
+export const ResponsiveFontSizeToken: Story = {
+  args: {
+    as: "p",
+    fontSize: { default: 4, lg: 5 },
+    children: "Responsive text wrap.",
+  },
+};
+
+// Responsive fontWeight story with design tokens
+export const ResponsiveFontWeightToken: Story = {
+  args: {
+    as: "p",
+    fontWeight: { default: "medium", lg: "bold" },
     children: "Responsive text wrap.",
   },
 };

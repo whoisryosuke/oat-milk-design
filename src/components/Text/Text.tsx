@@ -10,18 +10,20 @@ import {
 } from "@/utils/theming/responsive";
 import { responsive } from "../../themes/variants/responsive.stylex";
 import cx from "classnames";
+import { TextStyles } from "../../themes/tokens";
 
 const styles = stylex.create({
   text: {
     fontFamily: fonts.body,
-    fontWeight: fontWeights.bold,
+    fontWeight: fontWeights["--oat-font-weight-medium"],
+    lineHeight: 1.5,
     color: colors["--oat-mauve-12"],
     margin: 0,
     padding: 0,
   },
 });
 
-type Props = {
+export type TextProps = {
   // Responsive props
   fontSize?: ResponsiveStyleProp<CSSProperties["fontSize"]>;
   fontWeight?: ResponsiveStyleProp<CSSProperties["fontWeight"]>;
@@ -48,8 +50,16 @@ const Text = ({
   className,
   style,
   ...props
-}: PropsWithChildren<Props>) => {
+}: PropsWithChildren<TextProps>) => {
   const Component = UserComponent ?? "p";
+  // Since we let user pass `as`, we check if we have a variant available from that.
+  // But we prioritize the `variant` prop first, so user can have their DOM and eat (style) it too.
+  const componentKey = UserComponent && UserComponent.toString();
+  const actualVariant = variant
+    ? variant
+    : componentKey && componentKey in textStyles
+      ? (componentKey as TextStyles)
+      : "p";
   const { className: inlineClass, style: inlineStyles } = handleResponsiveProps(
     {
       fontSize,
@@ -62,7 +72,7 @@ const Text = ({
   );
   const sx = stylex.props(
     styles.text,
-    variant && textStyles[variant],
+    actualVariant && textStyles[actualVariant],
     ...inlineClass,
   );
 
