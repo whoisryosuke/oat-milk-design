@@ -20,6 +20,12 @@ export default defineConfig({
     react(),
     dts(),
   ],
+  test: {
+    globals: true,
+    environment: "jsdom",
+    setupFiles: ["./src/test-setup.tsx"],
+    include: ["src/**/*.test.{ts,tsx}"],
+  },
   build: {
     lib: {
       entry: resolve("src", "index.ts"),

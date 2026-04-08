@@ -50,6 +50,16 @@ Open the app in your web browser: http://localhost:4200/
 
 Write code in `src/` and export any components, functions, etc in the `index.ts`.
 
+### Testing
+
+We use [vitest](https://vitest.dev/) and [react-testing-library](https://testing-library.com) for testing the UI components and utility functions.
+
+The following command runs all tests in watch mode:
+
+```shell
+yarn test
+```
+
 ### Release
 
 > Make sure to run `yarn build` locally to check for any build errors (usually types).
