@@ -1,11 +1,24 @@
 import * as stylex from "@stylexjs/stylex";
 import React, { PropsWithChildren } from "react";
 import Box, { BoxProps } from "../Box/Box";
-import { containerStyles } from "./container.stylex";
+import {
+  containerSizes,
+  containerSizeVars,
+  containerStyles,
+} from "./container.stylex";
 import cx from "classnames";
+import {
+  handleResponsiveProps,
+  PropToTokenMapItem,
+} from "@/utils/theming/responsive";
+import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
+
+export const CONTAINER_PROP_TO_TOKEN = {
+  size: { name: "container", vars: containerSizeVars },
+} satisfies Record<string, PropToTokenMapItem>;
 
 type Props = BoxProps & {
-  size: keyof typeof containerSizeStyles;
+  size: ResponsiveStyleProp<keyof typeof containerSizes>;
 };
 
 const Container = ({
@@ -15,9 +28,23 @@ const Container = ({
   children,
   ...props
 }: PropsWithChildren<Props>) => {
-  const sx = stylex.props(containerSizeStyles[size], style);
+  const { className: inlineClass, style: inlineStyles } = handleResponsiveProps(
+    {
+      size,
+    },
+    CONTAINER_PROP_TO_TOKEN,
+    containerStyles,
+  );
+  const sx = stylex.props(inlineClass, style);
   return (
-    <Box className={cx(sx.className, className)} style={sx.style} {...props}>
+    <Box
+      {...props}
+      className={cx(sx.className, inlineClass, className)}
+      style={{
+        ...sx.style,
+        ...inlineStyles,
+      }}
+    >
       {children}
     </Box>
   );

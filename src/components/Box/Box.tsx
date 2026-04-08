@@ -1,7 +1,10 @@
 import React, { CSSProperties, PropsWithChildren } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
-import { responsiveLayout } from "../../themes/variants/responsive.stylex";
+import {
+  responsive,
+  responsiveLayout,
+} from "../../themes/variants/responsive.stylex";
 import {
   handleResponsiveProps,
   LAYOUT_PROP_TO_TOKEN,
@@ -134,6 +137,7 @@ const Box = ({
       py,
     },
     LAYOUT_PROP_TO_TOKEN,
+    responsive,
   );
   const sx = stylex.props(styles.box, ...inlineClass, style);
   return (

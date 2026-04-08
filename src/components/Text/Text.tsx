@@ -22,10 +22,10 @@ const styles = stylex.create({
 });
 
 type Props = {
-  as: "p" | "label" | "h1";
+  as?: "p" | "label" | "h1";
   fontSize?: keyof typeof fontSizeStyles;
   variant?: keyof typeof textStyles;
-  style: stylex.StyleXStyles;
+  style?: stylex.StyleXStyles;
 };
 
 const Text = ({

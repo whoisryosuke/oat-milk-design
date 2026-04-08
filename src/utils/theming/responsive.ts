@@ -73,8 +73,9 @@ export function getTokenForProp(
 }
 
 export function handleResponsiveProps(
-  props: Partial<Record<StyleProp, ResponsiveStyleProp<any> | any | undefined>>,
+  props: Partial<Record<string, ResponsiveStyleProp<any> | any | undefined>>,
   tokenMap: PropToTokenMap,
+  styles: Record<string, any>,
 ) {
   // Generate inline styles (aka CSS vars)
   const inlineStyles: Record<string, any> = {};
@@ -93,9 +94,7 @@ export function handleResponsiveProps(
 
     // Find appropriate CSS class name
     const responsiveClassName =
-      prop in responsive
-        ? [responsive[prop as keyof typeof responsive]]
-        : undefined;
+      prop in styles ? [styles[prop as keyof typeof styles]] : undefined;
     // Because shorthand values require 2 classes, we check for those first
     const className =
       prop in CSS_SHORTHAND_MAP
