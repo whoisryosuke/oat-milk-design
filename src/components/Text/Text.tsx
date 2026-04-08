@@ -1,10 +1,12 @@
-import { colors } from "../../themes/variables/colors.stylex";
+import { ColorKeys, colors } from "../../themes/variables/colors.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { fonts, fontWeights } from "../../themes/variables/typography.stylex";
 import React, { CSSProperties, ElementType, PropsWithChildren } from "react";
 import { textStyles } from "../../themes/variants/typography.stylex";
 import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
 import {
+  COLOR_PROP_TO_TOKEN,
+  getTokenForProp,
   handleResponsiveProps,
   TEXT_PROP_TO_TOKEN,
 } from "@/utils/theming/responsive";
@@ -32,6 +34,7 @@ export type TextProps = {
 
   // Variant props
   variant?: keyof typeof textStyles;
+  color?: ColorKeys | (string & {}); // TS workaround: allow for autocomplete + custom value
 
   // General styles
   as?: ElementType;
@@ -46,6 +49,7 @@ const Text = ({
   fontWeight,
   textAlign,
   textWrap,
+  color: colorProp,
   variant,
   className,
   style,
@@ -75,6 +79,8 @@ const Text = ({
     actualVariant && textStyles[actualVariant],
     ...inlineClass,
   );
+  const color =
+    colorProp && getTokenForProp("color", colorProp, COLOR_PROP_TO_TOKEN);
 
   return (
     <Component
@@ -83,6 +89,7 @@ const Text = ({
       style={{
         ...sx.style,
         ...inlineStyles,
+        color,
         ...style,
       }}
     >

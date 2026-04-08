@@ -129,3 +129,30 @@ export const ResponsiveFontWeightToken: Story = {
     children: "Responsive text wrap.",
   },
 };
+
+// color story with custom
+export const ColorCustom: Story = {
+  args: {
+    as: "p",
+    color: "#1900ff",
+    children: "Responsive text wrap.",
+  },
+};
+
+// color story with design tokens
+export const ColorToken: Story = {
+  args: {
+    as: "p",
+    color: "teal-4",
+    children: "Responsive text wrap.",
+  },
+};
+
+// color story with design tokens
+export const ColorTokenAgain: Story = {
+  args: {
+    as: "p",
+    color: "amber-5",
+    children: "Responsive text wrap.",
+  },
+};

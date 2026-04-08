@@ -9,6 +9,7 @@ import {
   fontWeights,
 } from "../../themes/variables/typography.stylex";
 import { responsive } from "../../themes/variants/responsive.stylex";
+import { colors } from "../../themes/variables/colors.stylex";
 
 const CSS_SHORTHAND_MAP = {
   ml: [responsive.marginLeft],
@@ -49,6 +50,10 @@ export const TEXT_PROP_TO_TOKEN = {
   default: { name: "font-size", vars: fontSizes },
 } satisfies Record<string, PropToTokenMapItem>;
 
+export const COLOR_PROP_TO_TOKEN = {
+  default: { name: "", vars: colors },
+} satisfies Record<string, PropToTokenMapItem>;
+
 const isObject = (val: any) => {
   return val !== null && typeof val === "object" && !Array.isArray(val);
 };
@@ -69,7 +74,8 @@ export function getTokenForProp(
   tokenMap: PropToTokenMap,
 ) {
   const propToToken = prop in tokenMap ? tokenMap[prop] : tokenMap.default;
-  const tokenName = `--oat-${propToToken.name}-${value}`;
+  const tokenPrefix = propToToken.name == "" ? "" : `-${propToToken.name}`;
+  const tokenName = `--oat${tokenPrefix}-${value}`;
   const propValue = tokenName in propToToken.vars ? `var(${tokenName})` : value;
 
   return propValue;

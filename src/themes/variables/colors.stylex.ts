@@ -1601,6 +1601,8 @@ export const dark = {
   "custom-alpha-12": "rgba(253,253,255,239)",
 };
 
+export type ColorKeys = keyof typeof dark;
+
 // Light theme
 export const colors = stylex.defineVars({
   "--oat-tomato-1": light["tomato-1"],
