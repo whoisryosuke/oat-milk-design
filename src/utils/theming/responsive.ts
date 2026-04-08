@@ -6,7 +6,6 @@ import {
 import { space } from "../../themes/variables/spacing.stylex";
 import { fontSizes } from "../../themes/variables/typography.stylex";
 import { responsive } from "../../themes/variants/responsive.stylex";
-import { StyleXStyles, VarGroup } from "@stylexjs/stylex";
 
 const CSS_SHORTHAND_MAP = {
   ml: [responsive.marginLeft],
@@ -116,8 +115,9 @@ export function handleResponsiveProps(
     }
 
     // Loop over each responsive breakpoint item
-    // @ts-ignore - We're alright, we check above but you'd never know TS.
-    for (const breakpoint in propValue) {
+    // Quick type cast - not technically necessary - but stops TS from barking
+    const breakpointValues = propValue as Record<string, any>;
+    for (const breakpoint in breakpointValues) {
       // We generate a CSS class name for each breakpoint(e.g. `--width-md`)
       // Default breakpoint has no suffix (e.g. `--width`)
       const breakpointKey =
@@ -127,7 +127,7 @@ export function handleResponsiveProps(
 
       const breakpointValue = getTokenForProp(
         prop,
-        propValue[breakpointKey],
+        breakpointValues[breakpointKey],
         tokenMap,
       );
       inlineStyles[cssVarName] = breakpointValue;
