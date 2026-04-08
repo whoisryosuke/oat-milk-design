@@ -79,7 +79,7 @@ const layoutProps = [
 ];
 
 // Typography
-const typographyProps = ["fontSize"];
+const typographyProps = ["fontSize", "fontWeight", "textAlign", "textWrap"];
 
 function generateFallbackVars(
   prop: string,

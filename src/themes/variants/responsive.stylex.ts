@@ -268,6 +268,33 @@ export const responsive = stylex.create(
       [MQ.lg]: 'var(--fontSize-lg, var(--fontSize-md, var(--fontSize-sm, var(--fontSize))))',
       [MQ.xl]: 'var(--fontSize-xl, var(--fontSize-lg, var(--fontSize-md, var(--fontSize-sm, var(--fontSize)))))'
     }
+  },
+  fontWeight: {
+    fontWeight: {
+      default: 'var(--fontWeight, auto)',
+      [MQ.sm]: 'var(--fontWeight-sm, var(--fontWeight))',
+      [MQ.md]: 'var(--fontWeight-md, var(--fontWeight-sm, var(--fontWeight)))',
+      [MQ.lg]: 'var(--fontWeight-lg, var(--fontWeight-md, var(--fontWeight-sm, var(--fontWeight))))',
+      [MQ.xl]: 'var(--fontWeight-xl, var(--fontWeight-lg, var(--fontWeight-md, var(--fontWeight-sm, var(--fontWeight)))))'
+    }
+  },
+  textAlign: {
+    textAlign: {
+      default: 'var(--textAlign, auto)',
+      [MQ.sm]: 'var(--textAlign-sm, var(--textAlign))',
+      [MQ.md]: 'var(--textAlign-md, var(--textAlign-sm, var(--textAlign)))',
+      [MQ.lg]: 'var(--textAlign-lg, var(--textAlign-md, var(--textAlign-sm, var(--textAlign))))',
+      [MQ.xl]: 'var(--textAlign-xl, var(--textAlign-lg, var(--textAlign-md, var(--textAlign-sm, var(--textAlign)))))'
+    }
+  },
+  textWrap: {
+    textWrap: {
+      default: 'var(--textWrap, auto)',
+      [MQ.sm]: 'var(--textWrap-sm, var(--textWrap))',
+      [MQ.md]: 'var(--textWrap-md, var(--textWrap-sm, var(--textWrap)))',
+      [MQ.lg]: 'var(--textWrap-lg, var(--textWrap-md, var(--textWrap-sm, var(--textWrap))))',
+      [MQ.xl]: 'var(--textWrap-xl, var(--textWrap-lg, var(--textWrap-md, var(--textWrap-sm, var(--textWrap)))))'
+    }
   }
 }
 );
