@@ -6,9 +6,15 @@ export const fonts = defineVars({
   monospace: "'IBM Plex Mono', 'Roboto Mono', Menlo, monospace",
 });
 
+export const fontWeightsBase = defineConsts({
+  medium: 400,
+  bold: 700,
+});
+export type FontWeightKeys = keyof typeof fontWeightsBase;
+
 export const fontWeights = defineVars({
-  "--oat-font-weight-medium": 400,
-  "--oat-font-weight-bold": 700,
+  "--oat-font-weight-medium": fontWeightsBase.medium,
+  "--oat-font-weight-bold": fontWeightsBase.bold,
 });
 
 export const fontSizeBase = defineConsts({
@@ -22,6 +28,7 @@ export const fontSizeBase = defineConsts({
   7: 64,
   8: 96,
 });
+export type FontSizeKeys = keyof typeof fontSizeBase;
 
 export const fontSizes = defineVars({
   "--oat-font-size-0": `${fontSizeBase[0]}px`,
