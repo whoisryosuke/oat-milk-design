@@ -31,7 +31,7 @@ const variantStyles = stylex.create({
     borderWidth: "1.5px",
     borderStyle: "solid",
     borderColor: accent[9],
-    color: accent[4],
+    color: accent[9],
   },
   ghost: {
     color: colors["--oat-gray-9"],
