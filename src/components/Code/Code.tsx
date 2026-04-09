@@ -12,21 +12,26 @@ import {
 import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
 import { FontWeightKeys } from "../../themes/variables/typography.stylex";
 import { codeColors, CodeThemes, codeThemes } from "./code.stylex";
+import {
+  accent,
+  accentThemes,
+  AccentThemes,
+} from "../../themes/variables/accent.stylex";
 
 const variantStyles = stylex.create({
   solid: {
-    backgroundColor: codeColors.solidBg,
-    color: codeColors.solidColor,
+    backgroundColor: accent[12],
+    color: accent[1],
   },
   soft: {
-    backgroundColor: codeColors.softBg,
-    color: codeColors.softColor,
+    backgroundColor: accent[10],
+    color: accent[3],
   },
   outline: {
     borderWidth: "1.5px",
     borderStyle: "solid",
-    borderColor: codeColors.outlineBorder,
-    color: codeColors.outlineColor,
+    borderColor: accent[9],
+    color: accent[4],
   },
   ghost: {
     color: colors["--oat-gray-9"],
@@ -46,7 +51,7 @@ type Props = {
   variant?: keyof typeof variantStyles;
   weight?: ResponsiveStyleProp<FontWeightKeys>;
   wrap?: ResponsiveStyleProp<CSSProperties["textWrap"]>;
-  color?: CodeThemes;
+  color?: AccentThemes;
   className?: string;
   style?: CSSProperties;
 };
@@ -70,7 +75,8 @@ const Code = ({
     TEXT_PROP_TO_TOKEN,
     responsive,
   );
-  const colorTheme = color in codeThemes ? codeThemes[color] : undefined;
+  const colorTheme =
+    color && color in accentThemes ? accentThemes[color] : undefined;
   const sx = stylex.props(
     colorTheme,
     styles.code,

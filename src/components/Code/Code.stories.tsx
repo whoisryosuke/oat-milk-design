@@ -38,6 +38,37 @@ const meta: Meta<typeof Code> = {
       options: ["normal", "wrap", "balance"],
       description: "Text wrapping behavior",
     },
+    color: {
+      control: "select",
+      options: [
+        "red",
+        "crimson",
+        "pink",
+        "plum",
+        "purple",
+        "violet",
+        "indigo",
+        "blue",
+        "cyan",
+        "teal",
+        "green",
+        "grass",
+        "orange",
+        "brown",
+        "gray",
+        "mauve",
+        "slate",
+        "sage",
+        "olive",
+        "sand",
+        "bronze",
+        "gold",
+        "ruby",
+        "iris",
+        "jade",
+      ],
+      description: "Color theme variant",
+    },
     style: { control: false },
   },
 };
@@ -173,4 +204,50 @@ export const CustomStyle: Story = {
     },
     children: "Code with custom inline styles",
   },
+};
+
+export const ColorTeal: Story = {
+  args: {
+    color: "teal",
+    children: "Teal colored code",
+  },
+};
+
+export const ColorRed: Story = {
+  args: {
+    color: "red",
+    children: "Red colored code",
+  },
+};
+
+export const AllColors: Story = {
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+      <Code color="red">Red</Code>
+      <Code color="crimson">Crimson</Code>
+      <Code color="pink">Pink</Code>
+      <Code color="plum">Plum</Code>
+      <Code color="purple">Purple</Code>
+      <Code color="violet">Violet</Code>
+      <Code color="indigo">Indigo</Code>
+      <Code color="blue">Blue</Code>
+      <Code color="cyan">Cyan</Code>
+      <Code color="teal">Teal</Code>
+      <Code color="green">Green</Code>
+      <Code color="grass">Grass</Code>
+      <Code color="orange">Orange</Code>
+      <Code color="brown">Brown</Code>
+      <Code color="gray">Gray</Code>
+      <Code color="mauve">Mauve</Code>
+      <Code color="slate">Slate</Code>
+      <Code color="sage">Sage</Code>
+      <Code color="olive">Olive</Code>
+      <Code color="sand">Sand</Code>
+      <Code color="bronze">Bronze</Code>
+      <Code color="gold">Gold</Code>
+      <Code color="ruby">Ruby</Code>
+      <Code color="iris">Iris</Code>
+      <Code color="jade">Jade</Code>
+    </div>
+  ),
 };
