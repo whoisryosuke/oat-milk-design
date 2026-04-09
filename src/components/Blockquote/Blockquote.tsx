@@ -15,36 +15,8 @@ import {
   TEXT_PROP_TO_TOKEN,
 } from "@/utils/theming/responsive";
 import { responsive } from "../../themes/variants/responsive.stylex";
-
-const sizeStyles = stylex.create({
-  1: {
-    fontSize: fontSizes["--oat-font-size-0"],
-  },
-  2: {
-    fontSize: fontSizes["--oat-font-size-1"],
-  },
-  3: {
-    fontSize: fontSizes["--oat-font-size-2"],
-  },
-  4: {
-    fontSize: fontSizes["--oat-font-size-3"],
-  },
-  5: {
-    fontSize: fontSizes["--oat-font-size-4"],
-  },
-  6: {
-    fontSize: fontSizes["--oat-font-size-5"],
-  },
-  7: {
-    fontSize: fontSizes["--oat-font-size-6"],
-  },
-  8: {
-    fontSize: fontSizes["--oat-font-size-7"],
-  },
-  9: {
-    fontSize: fontSizes["--oat-font-size-8"],
-  },
-});
+import cx from "classnames";
+import { fontSizeStyles } from "../../themes/variants/typography.stylex";
 
 const styles = stylex.create({
   blockquote: {
@@ -63,18 +35,20 @@ const styles = stylex.create({
 });
 
 type Props = {
-  size?: keyof typeof sizeStyles;
+  size?: keyof typeof fontSizeStyles;
   weight?: ResponsiveStyleProp<FontWeightKeys>;
   wrap?: ResponsiveStyleProp<CSSProperties["textWrap"]>;
   style?: CSSProperties;
   color?: ColorKeys | (string & {}); // TS workaround: allow for autocomplete + custom value
+  className?: string;
 };
 
 const Blockquote = ({
-  size = 1,
+  size = "1",
   weight: fontWeight,
   wrap: textWrap,
   color: colorProp,
+  className,
   style,
   children,
   ...props
@@ -87,14 +61,14 @@ const Blockquote = ({
     TEXT_PROP_TO_TOKEN,
     responsive,
   );
-  const sx = stylex.props(styles.blockquote, sizeStyles[size], inlineClass);
+  const sx = stylex.props(styles.blockquote, fontSizeStyles[size], inlineClass);
   const color =
     colorProp &&
     (getTokenForProp("color", colorProp, COLOR_PROP_TO_TOKEN) as string);
 
   return (
     <blockquote
-      className={sx.className}
+      className={cx(sx.className, className)}
       style={{
         ...sx.style,
         ...inlineStyles,
