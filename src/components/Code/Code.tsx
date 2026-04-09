@@ -17,6 +17,7 @@ import {
   accentThemes,
   AccentThemes,
 } from "../../themes/variables/accent.stylex";
+import { gray } from "../../themes/variables/gray.stylex";
 
 const variantStyles = stylex.create({
   solid: {
@@ -34,7 +35,7 @@ const variantStyles = stylex.create({
     color: accent[9],
   },
   ghost: {
-    color: colors["--oat-gray-9"],
+    color: gray[9],
   },
 });
 
