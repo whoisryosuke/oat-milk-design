@@ -1,18 +1,12 @@
 import React, { CSSProperties, ElementType, PropsWithChildren } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
-import {
-  responsive,
-  responsiveLayout,
-} from "../../themes/variants/responsive.stylex";
+import { responsive } from "../../themes/variants/responsive.stylex";
 import {
   handleResponsiveProps,
   LAYOUT_PROP_TO_TOKEN,
 } from "@/utils/theming/responsive";
-import {
-  SpaceRamp,
-  type SpaceProp,
-} from "../../themes/variables/spacing.stylex";
+import { type SpaceProp } from "../../themes/variables/spacing.stylex";
 import cx from "classnames";
 
 const styles = stylex.create({
