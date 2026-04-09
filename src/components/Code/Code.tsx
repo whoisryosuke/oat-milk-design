@@ -11,21 +11,22 @@ import {
 } from "@/utils/theming/responsive";
 import { ResponsiveStyleProp } from "../../themes/variables/breakpoints.stylex";
 import { FontWeightKeys } from "../../themes/variables/typography.stylex";
+import { codeColors, CodeThemes, codeThemes } from "./code.stylex";
 
 const variantStyles = stylex.create({
   solid: {
-    backgroundColor: colors["--oat-teal-1"],
-    color: colors["--oat-teal-9"],
+    backgroundColor: codeColors.solidBg,
+    color: codeColors.solidColor,
   },
   soft: {
-    backgroundColor: colors["--oat-teal-3"],
-    color: colors["--oat-teal-7"],
+    backgroundColor: codeColors.softBg,
+    color: codeColors.softColor,
   },
   outline: {
     borderWidth: "1.5px",
     borderStyle: "solid",
-    borderColor: colors["--oat-teal-3"],
-    color: colors["--oat-teal-7"],
+    borderColor: codeColors.outlineBorder,
+    color: codeColors.outlineColor,
   },
   ghost: {
     color: colors["--oat-gray-9"],
@@ -45,6 +46,7 @@ type Props = {
   variant?: keyof typeof variantStyles;
   weight?: ResponsiveStyleProp<FontWeightKeys>;
   wrap?: ResponsiveStyleProp<CSSProperties["textWrap"]>;
+  color: CodeThemes;
   className?: string;
   style?: CSSProperties;
 };
@@ -54,6 +56,7 @@ const Code = ({
   variant = "soft",
   weight: fontWeight,
   wrap: textWrap,
+  color,
   className,
   style,
   children,
@@ -67,7 +70,9 @@ const Code = ({
     TEXT_PROP_TO_TOKEN,
     responsive,
   );
+  const colorTheme = color in codeThemes ? codeThemes[color] : undefined;
   const sx = stylex.props(
+    colorTheme,
     styles.code,
     variantStyles[variant],
     fontSizeStyles[size],
