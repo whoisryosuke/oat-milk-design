@@ -24,7 +24,7 @@ const variantStyles = stylex.create({
     color: accent[1],
   },
   soft: {
-    backgroundColor: accent[10],
+    backgroundColor: accent["alpha-10"],
     color: accent[3],
   },
   outline: {
