@@ -46,7 +46,7 @@ type Props = {
   variant?: keyof typeof variantStyles;
   weight?: ResponsiveStyleProp<FontWeightKeys>;
   wrap?: ResponsiveStyleProp<CSSProperties["textWrap"]>;
-  color: CodeThemes;
+  color?: CodeThemes;
   className?: string;
   style?: CSSProperties;
 };
