@@ -1,5 +1,6 @@
 import { defineVars } from "@stylexjs/stylex";
 import { CSSProperties } from "react";
+import { uiScale } from "./ui-scale.stylex";
 
 // export const spacing = stylex.defineVars({
 //   none: "0px",
@@ -17,18 +18,18 @@ export type SpaceRamp = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
 export type SpaceProp = SpaceRamp | CSSProperties["margin"];
 
 export const space = defineVars({
-  "--oat-space-1": "4px",
-  "--oat-space-2": "8px",
-  "--oat-space-3": "12px",
-  "--oat-space-4": "16px",
-  "--oat-space-5": "24px",
-  "--oat-space-6": "32px",
-  "--oat-space-7": "40px",
-  "--oat-space-8": "48px",
-  "--oat-space-9": "64px",
-  "--oat-space-10": "96px",
-  "--oat-space-11": "128px",
-  "--oat-space-12": "256px",
+  "--oat-space-1": `calc(4px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-2": `calc(8px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-3": `calc(12px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-4": `calc(16px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-5": `calc(24px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-6": `calc(32px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-7": `calc(40px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-8": `calc(48px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-9": `calc(64px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-10": `calc(96px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-11": `calc(128px * ${uiScale["--ui-scale"]})`,
+  "--oat-space-12": `calc(256px * ${uiScale["--ui-scale"]})`,
 });
 
 export const columns = defineVars({
@@ -46,14 +47,3 @@ export const columns = defineVars({
   11: "1152px",
   12: "1280px",
 });
-
-// export const radius = defineVars({
-//   0: "6px",
-//   1: "12px",
-//   2: "16px",
-//   3: "18px",
-//   4: "21px",
-//   5: "50px",
-//   default: "40px",
-//   round: "99em",
-// });
