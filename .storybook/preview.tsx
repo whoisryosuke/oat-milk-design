@@ -33,13 +33,42 @@ const preview: Preview = {
     },
   },
 
+  globalTypes: {
+    theme: {
+      name: "Theme",
+      description: "Global theme for components",
+      defaultValue: "dark",
+      toolbar: {
+        icon: "paintbrush",
+        items: [
+          { value: "light", title: "Light" },
+          { value: "dark", title: "Dark" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    uiScale: {
+      name: "UI Scale",
+      description: "Adjust the overall scale of the UI",
+      defaultValue: 1,
+      toolbar: {
+        icon: "zoom-in",
+        items: [
+          { value: 0.9, title: "Small" },
+          { value: 1, title: "Normal" },
+          { value: 1.1, title: "Large" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: {
+    theme: "dark",
+  },
+
   decorators: [
-    (Story) => (
-      <AppWrapper>
-        <Box {...stylex.props(styles.toggle)}>
-          <LightModeToggleButton />
-        </Box>
-        {/* 👇 Decorators in Storybook also accept a function. Replace <Story/> with Story() to enable it  */}
+    (Story, context) => (
+      <AppWrapper theme={context.globals.theme}>
         <Box {...stylex.props(styles.content)}>
           <Story />
         </Box>

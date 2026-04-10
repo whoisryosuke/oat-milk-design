@@ -1,13 +1,16 @@
 import { PropsWithChildren } from "react";
 import ThemeProvider from "./ThemeProvider/ThemeProvider";
 import ThemeProviderR2 from "./ThemeProvider/ThemeProviderR2";
+import { ThemeOptions } from "../themes";
 
-type Props = {};
+type Props = {
+  theme?: ThemeOptions;
+};
 
-const AppWrapper = ({ children }: PropsWithChildren<Props>) => {
+const AppWrapper = ({ theme, children }: PropsWithChildren<Props>) => {
   return (
     <ThemeProvider>
-      <ThemeProviderR2>{children}</ThemeProviderR2>
+      <ThemeProviderR2 theme={theme}>{children}</ThemeProviderR2>
     </ThemeProvider>
   );
 };
