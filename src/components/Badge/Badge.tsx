@@ -10,7 +10,7 @@ import { space } from "../../themes/variables/spacing.stylex";
 import { radius } from "../../themes/variables/radius.stylex";
 import { fontSizes } from "../../themes/variables/typography.stylex";
 
-const sizeStyles = stylex.create({
+export const sizeStyles = stylex.create({
   1: {
     fontSize: fontSizes["--oat-font-size-1"],
     padding: space["--oat-space-1"],

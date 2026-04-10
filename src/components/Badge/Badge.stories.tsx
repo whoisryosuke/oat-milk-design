@@ -1,0 +1,88 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import Stack from "../Stack/Stack";
+import Badge, { sizeStyles } from "./Badge";
+import { surfaceVariants } from "../../themes/variants/surface.stylex";
+import {
+  accentThemes,
+  AccentThemes,
+} from "../../themes/variables/accent.stylex";
+
+const meta: Meta<typeof Badge> = {
+  title: "Components/Badge",
+  component: Badge,
+  tags: ["autodocs"],
+  parameters: {
+    layout: "centered",
+  },
+  argTypes: {
+    size: {
+      control: { type: "select" },
+      options: Object.keys(sizeStyles),
+      description: "Badge size",
+      table: {
+        defaultValue: { summary: "1" },
+      },
+    },
+    variant: {
+      control: { type: "select" },
+      options: Object.keys(surfaceVariants) as Array<
+        keyof typeof surfaceVariants
+      >,
+      description: "Surface variant",
+      table: {
+        defaultValue: { summary: "soft" },
+      },
+    },
+    color: {
+      control: { type: "select" },
+      options: Object.keys(accentThemes) as Array<keyof typeof accentThemes>,
+      description: "Accent theme",
+    },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    children: "Badge",
+  },
+};
+
+// Size variants
+export const Size1: Story = {
+  args: { size: 1, children: "Size 1" },
+};
+export const Size2: Story = {
+  args: { size: 2, children: "Size 2" },
+};
+export const Size3: Story = {
+  args: { size: 3, children: "Size 3" },
+};
+
+// Variants
+export const SoftVariant: Story = {
+  args: { variant: "soft", children: "Soft" },
+};
+export const OutlineVariant: Story = {
+  args: { variant: "outline", children: "Hard" },
+};
+export const AllVariant: Story = {
+  render: () => (
+    <Stack>
+      <Badge variant="soft">Soft</Badge>
+      <Badge variant="solid">Solid</Badge>
+      <Badge variant="outline">Outline</Badge>
+      <Badge variant="ghost">Ghost</Badge>
+    </Stack>
+  ),
+};
+
+// Color variants
+export const RedColor: Story = {
+  args: { color: "red", children: "Red" },
+};
+export const GreenColor: Story = {
+  args: { color: "green", children: "Green" },
+};
