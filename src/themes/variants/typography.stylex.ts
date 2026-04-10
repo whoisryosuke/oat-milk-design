@@ -81,3 +81,11 @@ export const textStyles = create({
     lineHeight: 1.5,
   },
 });
+
+export const truncateStyles = create({
+  truncate: {
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
+});
