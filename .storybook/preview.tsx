@@ -4,6 +4,7 @@ import AppWrapper from "../src/components/AppWrapper";
 import Box from "../src/components/Box/Box";
 import LightModeToggleButton from "../src/components/ThemeProvider/LightModeToggleButton";
 import * as stylex from "@stylexjs/stylex";
+import "../src/themes/variables/variables.css";
 
 const styles = stylex.create({
   toggle: {
@@ -54,9 +55,9 @@ const preview: Preview = {
       toolbar: {
         icon: "zoom-in",
         items: [
-          { value: 0.9, title: "Small" },
-          { value: 1, title: "Normal" },
-          { value: 1.1, title: "Large" },
+          { value: "small", title: "Small" },
+          { value: "", title: "Normal" },
+          { value: "large", title: "Large" },
         ],
         dynamicTitle: true,
       },
@@ -68,7 +69,10 @@ const preview: Preview = {
 
   decorators: [
     (Story, context) => (
-      <AppWrapper theme={context.globals.theme}>
+      <AppWrapper
+        theme={context.globals.theme}
+        uiScale={context.globals.uiScale}
+      >
         <Box {...stylex.props(styles.content)}>
           <Story />
         </Box>
