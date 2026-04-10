@@ -19,26 +19,7 @@ import {
 } from "../../themes/variables/accent.stylex";
 import { gray } from "../../themes/variables/gray.stylex";
 import { radius } from "../../themes/variables/radius.stylex";
-
-const variantStyles = stylex.create({
-  solid: {
-    backgroundColor: accent[12],
-    color: accent[1],
-  },
-  soft: {
-    backgroundColor: accent["alpha-10"],
-    color: accent[3],
-  },
-  outline: {
-    borderWidth: "1.5px",
-    borderStyle: "solid",
-    borderColor: accent[9],
-    color: accent[9],
-  },
-  ghost: {
-    color: gray[9],
-  },
-});
+import { surfaceVariants } from "../../themes/variants/surface.stylex";
 
 const styles = stylex.create({
   code: {
@@ -50,7 +31,7 @@ const styles = stylex.create({
 
 type Props = {
   size?: keyof typeof fontSizeStyles;
-  variant?: keyof typeof variantStyles;
+  variant?: keyof typeof surfaceVariants;
   weight?: ResponsiveStyleProp<FontWeightKeys>;
   wrap?: ResponsiveStyleProp<CSSProperties["textWrap"]>;
   color?: AccentThemes;
@@ -82,19 +63,14 @@ const Code = ({
   const sx = stylex.props(
     colorTheme,
     styles.code,
-    variantStyles[variant],
+    surfaceVariants[variant],
     fontSizeStyles[size],
     inlineClass,
   );
 
   return (
     <code
-      className={cx(
-        sx.className,
-        variantStyles[variant],
-        fontSizeStyles[size],
-        className,
-      )}
+      className={cx(sx.className, className)}
       style={{
         ...sx.style,
         ...inlineStyles,
