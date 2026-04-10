@@ -18,6 +18,7 @@ import {
   AccentThemes,
 } from "../../themes/variables/accent.stylex";
 import { gray } from "../../themes/variables/gray.stylex";
+import { radius } from "../../themes/variables/radius.stylex";
 
 const variantStyles = stylex.create({
   solid: {
@@ -43,7 +44,7 @@ const styles = stylex.create({
   code: {
     margin: 0,
     padding: space["--oat-space-2"],
-    borderRadius: space["--oat-space-2"],
+    borderRadius: radius["--oat-radius-1"],
   },
 });
 
