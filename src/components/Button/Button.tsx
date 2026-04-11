@@ -1,4 +1,9 @@
-import React, { CSSProperties, HTMLProps, PropsWithChildren } from "react";
+import React, {
+  ButtonHTMLAttributes,
+  CSSProperties,
+  HTMLProps,
+  PropsWithChildren,
+} from "react";
 import * as stylex from "@stylexjs/stylex";
 import { colors } from "../../themes/variables/colors.stylex";
 import { space } from "../../themes/variables/spacing.stylex";
@@ -53,7 +58,7 @@ const styles = stylex.create({
   },
 });
 
-type Props = HTMLProps<HTMLButtonElement> & {
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   size?: keyof typeof sizeStyles;
   variant?: keyof typeof surfaceVariants;
   color?: AccentThemes;
