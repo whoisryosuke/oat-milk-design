@@ -5,16 +5,6 @@ const meta: Meta<typeof Code> = {
   title: "Components/Code",
   component: Code,
   tags: ["autodocs"],
-  parameters: {
-    layout: "padded",
-    backgrounds: {
-      default: "light",
-      values: [
-        { name: "light", value: "#ffffff" },
-        { name: "dark", value: "#1a1a1a" },
-      ],
-    },
-  },
   argTypes: {
     size: {
       control: "select",
