@@ -42,7 +42,7 @@ export const Large: Story = {
 
 export const AllSizes: Story = {
   render: () => (
-    <Stack flexDirection="column" gap="1rem">
+    <Stack flexDirection="column" gap="1rem" alignItems="center">
       <Button size={1}>Buy now</Button>
       <Button size={2}>Buy now</Button>
       <Button size={3}>Buy now</Button>
