@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (props) => (
-    <Callout.Container {...props}>
+    <Callout.Container {...props} style={{ maxWidth: "420px" }}>
       <Callout.Icon>
         <BiInfoCircle size={16} />
       </Callout.Icon>
