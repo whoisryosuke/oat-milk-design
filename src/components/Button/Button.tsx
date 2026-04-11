@@ -1,4 +1,4 @@
-import React, { CSSProperties, PropsWithChildren } from "react";
+import React, { CSSProperties, HTMLProps, PropsWithChildren } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { colors } from "../../themes/variables/colors.stylex";
 import { space } from "../../themes/variables/spacing.stylex";
@@ -15,6 +15,7 @@ import {
 import cx from "classnames";
 import { radius } from "../../themes/variables/radius.stylex";
 import { gray } from "../../themes/variables/gray.stylex";
+import { flex } from "../../themes/variants/flex.stylex";
 
 const sizeStyles = stylex.create({
   1: {
@@ -42,6 +43,7 @@ const sizeStyles = stylex.create({
 const styles = stylex.create({
   button: {
     fontFamily: fonts.body,
+    gap: space["--oat-space-2"],
     fontWeight: fontWeights["--oat-font-weight-bold"],
     color: gray[12],
     backgroundColor: gray[2],
@@ -51,7 +53,7 @@ const styles = stylex.create({
   },
 });
 
-type Props = {
+type Props = HTMLProps<HTMLButtonElement> & {
   size?: keyof typeof sizeStyles;
   variant?: keyof typeof surfaceVariants;
   color?: AccentThemes;
@@ -72,6 +74,8 @@ const Button = ({
     color && color in accentThemes ? accentThemes[color] : undefined;
   const sx = stylex.props(
     colorTheme,
+    flex.base,
+    flex.centered,
     styles.button,
     variant && surfaceVariants[variant],
     sizeStyles[size],

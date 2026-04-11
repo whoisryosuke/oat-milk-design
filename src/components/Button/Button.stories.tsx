@@ -7,7 +7,7 @@ import { BiGame } from "react-icons/bi";
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
 const meta = {
-  title: "Example/Button",
+  title: "Components/Button",
   component: Button,
   parameters: {
     // Optional parameter to center the component in the Canvas. More info: https://storybook.js.org/docs/configure/story-layout
@@ -24,11 +24,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Secondary: Story = {
+export const Default: Story = {
   args: {
-    bg: "pink-4",
-    bgHover: "pink-5",
-    bgPress: "pink-6",
     children: "Button",
   },
 };
@@ -59,6 +56,22 @@ export const AllVariants: Story = {
       <Button variant="surface">Buy now</Button>
       <Button variant="outline">Buy now</Button>
       <Button variant="ghost">Buy now</Button>
+    </Stack>
+  ),
+};
+
+export const Colors: Story = {
+  render: () => (
+    <Stack flexDirection="column" gap="1rem">
+      <Button variant="surface" color="crimson">
+        Buy now
+      </Button>
+      <Button variant="surface" color="green">
+        Buy now
+      </Button>
+      <Button variant="surface" color="orange">
+        Buy now
+      </Button>
     </Stack>
   ),
 };
