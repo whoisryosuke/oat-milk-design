@@ -4,20 +4,38 @@ import { gray } from "../variables/gray.stylex";
 
 export const surfaceVariants = stylex.create({
   solid: {
-    backgroundColor: accent[12],
+    backgroundColor: {
+      default: accent[11],
+      ":hover": accent[11],
+      ":active": accent[12],
+    },
     color: accent[1],
   },
   soft: {
-    backgroundColor: accent["alpha-10"],
+    backgroundColor: {
+      default: accent["alpha-10"],
+      ":hover": accent["alpha-9"],
+      ":active": accent["alpha-11"],
+    },
     color: accent[3],
   },
   outline: {
+    backgroundColor: "transparent",
     borderWidth: "1.5px",
     borderStyle: "solid",
-    borderColor: accent[9],
+    borderColor: {
+      default: accent[9],
+      ":hover": accent[8],
+      ":active": accent[7],
+    },
     color: accent[9],
   },
   ghost: {
-    color: gray[9],
+    backgroundColor: {
+      default: "transparent",
+      ":hover": accent["alpha-1"],
+      ":active": accent["alpha-11"],
+    },
+    color: accent[9],
   },
 });
