@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { fn } from "storybook/test";
 
 import Button from "./Button";
+import Stack from "../Stack/Stack";
 import { BiGame } from "react-icons/bi";
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
@@ -34,13 +35,31 @@ export const Secondary: Story = {
 
 export const Large: Story = {
   args: {
-    fontSize: 6,
-    lineHeight: 7,
-    borderRadius: 5,
-    px: 9,
-    py: 4,
+    size: 4,
     children: "Button",
   },
+};
+
+export const AllSizes: Story = {
+  render: () => (
+    <Stack flexDirection="column" gap="1rem">
+      <Button size={1}>Buy now</Button>
+      <Button size={2}>Buy now</Button>
+      <Button size={3}>Buy now</Button>
+      <Button size={4}>Buy now</Button>
+    </Stack>
+  ),
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <Stack flexDirection="column" gap="1rem">
+      <Button variant="solid">Buy now</Button>
+      <Button variant="soft">Buy now</Button>
+      <Button variant="outline">Buy now</Button>
+      <Button variant="ghost">Buy now</Button>
+    </Stack>
+  ),
 };
 
 export const Disabled: Story = {
@@ -52,7 +71,11 @@ export const Disabled: Story = {
 
 export const Icon: Story = {
   args: {
-    icon: <BiGame size="20px" />,
-    children: "Button",
+    children: (
+      <>
+        <BiGame size="20px" />
+        Icon Button
+      </>
+    ),
   },
 };

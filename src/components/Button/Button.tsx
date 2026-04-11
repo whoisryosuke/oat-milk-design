@@ -1,25 +1,90 @@
-import React, { PropsWithChildren } from "react";
+import React, { CSSProperties, PropsWithChildren } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { colors } from "../../themes/variables/colors.stylex";
-import { radius, space } from "../../themes/variables/spacing.stylex";
-import { fonts, fontWeights } from "../../themes/variables/typography.stylex";
+import { space } from "../../themes/variables/spacing.stylex";
+import {
+  fonts,
+  fontSizes,
+  fontWeights,
+} from "../../themes/variables/typography.stylex";
+import { surfaceVariants } from "../../themes/variants/surface.stylex";
+import {
+  accentThemes,
+  AccentThemes,
+} from "../../themes/variables/accent.stylex";
+import cx from "classnames";
+import { radius } from "../../themes/variables/radius.stylex";
+import { gray } from "../../themes/variables/gray.stylex";
 
-const styles = stylex.create({
-  container: {
-    fontFamily: fonts.body,
-    fontWeight: fontWeights["--oat-font-weight-bold"],
-    color: colors["--oat-mauve-12"],
-    backgroundColor: colors["--oat-mauve-2"],
-    padding: space["--oat-space-4"],
-    borderRadius: radius[1],
+const sizeStyles = stylex.create({
+  1: {
+    fontSize: fontSizes["--oat-font-size-1"],
+    paddingLeft: space["--oat-space-2"],
+    paddingRight: space["--oat-space-2"],
+  },
+  2: {
+    fontSize: fontSizes["--oat-font-size-2"],
+    paddingLeft: space["--oat-space-3"],
+    paddingRight: space["--oat-space-3"],
+  },
+  3: {
+    fontSize: fontSizes["--oat-font-size-3"],
+    paddingLeft: space["--oat-space-4"],
+    paddingRight: space["--oat-space-4"],
+  },
+  4: {
+    fontSize: fontSizes["--oat-font-size-4"],
+    paddingLeft: space["--oat-space-5"],
+    paddingRight: space["--oat-space-5"],
   },
 });
 
-type Props = {};
+const styles = stylex.create({
+  button: {
+    fontFamily: fonts.body,
+    fontWeight: fontWeights["--oat-font-weight-bold"],
+    color: gray[12],
+    backgroundColor: gray[2],
+    borderRadius: radius["--oat-radius-1"],
+    borderWidth: 0,
+    lineHeight: 2,
+  },
+});
 
-const Button = ({ children, ...props }: PropsWithChildren<Props>) => {
+type Props = {
+  size?: keyof typeof sizeStyles;
+  variant?: keyof typeof surfaceVariants;
+  color?: AccentThemes;
+  className?: string;
+  style?: CSSProperties;
+};
+
+const Button = ({
+  size = 2,
+  variant = "solid",
+  color,
+  className,
+  style,
+  children,
+  ...props
+}: PropsWithChildren<Props>) => {
+  const colorTheme =
+    color && color in accentThemes ? accentThemes[color] : undefined;
+  const sx = stylex.props(
+    colorTheme,
+    styles.button,
+    variant && surfaceVariants[variant],
+    sizeStyles[size],
+  );
   return (
-    <button {...stylex.props(styles.container)} {...props}>
+    <button
+      className={cx(sx.className, className)}
+      style={{
+        ...sx.style,
+        ...style,
+      }}
+      {...props}
+    >
       {children}
     </button>
   );
