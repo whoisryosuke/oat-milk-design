@@ -1,5 +1,5 @@
 import { createTheme, defineVars } from "@stylexjs/stylex";
-import { colors } from "../../themes/variables/colors.stylex";
+import { colors } from "./colors.stylex";
 
 export const accent = defineVars({
   // Solid

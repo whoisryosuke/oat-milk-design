@@ -56,6 +56,7 @@ export const AllVariants: Story = {
     <Stack flexDirection="column" gap="1rem">
       <Button variant="solid">Buy now</Button>
       <Button variant="soft">Buy now</Button>
+      <Button variant="surface">Buy now</Button>
       <Button variant="outline">Buy now</Button>
       <Button variant="ghost">Buy now</Button>
     </Stack>
