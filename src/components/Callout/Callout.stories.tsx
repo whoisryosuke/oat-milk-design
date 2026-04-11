@@ -14,8 +14,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => (
-    <Callout.Container>
+  render: (props) => (
+    <Callout.Container {...props}>
       <Callout.Icon>
         <BiInfoCircle size={16} />
       </Callout.Icon>
@@ -29,8 +29,8 @@ export const Default: Story = {
 
 export const VariantSoft: Story = {
   args: { variant: "soft" },
-  render: () => (
-    <Callout.Container variant="soft">
+  render: (props) => (
+    <Callout.Container {...props} variant="soft">
       <Callout.Icon>
         <BiInfoCircle size={16} />
       </Callout.Icon>
@@ -41,8 +41,8 @@ export const VariantSoft: Story = {
 
 export const VariantSurface: Story = {
   args: { variant: "surface" },
-  render: () => (
-    <Callout.Container variant="surface">
+  render: (props) => (
+    <Callout.Container variant="surface" {...props}>
       <Callout.Icon>
         <BiInfoCircle size={16} />
       </Callout.Icon>
@@ -53,8 +53,8 @@ export const VariantSurface: Story = {
 
 export const VariantOutline: Story = {
   args: { variant: "outline" },
-  render: () => (
-    <Callout.Container variant="outline">
+  render: (props) => (
+    <Callout.Container variant="outline" {...props}>
       <Callout.Icon>
         <BiInfoCircle size={16} />
       </Callout.Icon>
@@ -65,8 +65,8 @@ export const VariantOutline: Story = {
 
 export const Size1: Story = {
   args: { size: 1 },
-  render: () => (
-    <Callout.Container size={1}>
+  render: (props) => (
+    <Callout.Container size={1} {...props}>
       <Callout.Icon>
         <BiInfoCircle size={16} />
       </Callout.Icon>
@@ -77,8 +77,8 @@ export const Size1: Story = {
 
 export const Size3: Story = {
   args: { size: 3 },
-  render: () => (
-    <Callout.Container size={3}>
+  render: (props) => (
+    <Callout.Container size={3} {...props}>
       <Callout.Icon>
         <BiInfoCircle size={16} />
       </Callout.Icon>
@@ -88,8 +88,8 @@ export const Size3: Story = {
 };
 
 export const ColorPrimary: Story = {
-  render: () => (
-    <Callout.Container color="blue">
+  render: (props) => (
+    <Callout.Container color="blue" {...props}>
       <Callout.Icon>
         <BiInfoCircle size={16} />
       </Callout.Icon>
