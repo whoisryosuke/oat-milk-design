@@ -34,9 +34,6 @@ import { Component } from "./Component";
 const meta: Meta<typeof Component> = {
   title: "Category/Component",
   component: Component,
-  parameters: {
-    layout: "centered",
-  },
   tags: ["autodocs"],
   argTypes: {
     // Define arg types here
@@ -138,19 +135,11 @@ decorators: [
 
 ### Parameters
 
+Do not add these unless requested.
+
 ```typescript
 parameters: {
   layout: 'centered', // or 'fullscreen', 'padded'
-  backgrounds: {
-    default: 'light',
-    values: [
-      { name: 'light', value: '#ffffff' },
-      { name: 'dark', value: '#1a1a1a' },
-    ],
-  },
-  viewport: {
-    defaultViewport: 'responsive',
-  },
 },
 ```
 
@@ -220,16 +209,17 @@ export default config;
 
 ### Design Tokens
 
-- Import design tokens from your token system
-- Apply tokens consistently in stories
-- Document token usage in component docs
+- Use component style props when possible since they apply design tokens.
+- If component style prop is unavailable, use an inline style with the appropriate CSS variable.
+- Design tokens are reflected as CSS vars in the format: `--oat-space-1` for spacing or `--oat-blue-1` for colors.
+- You can find CSS variable names inside the `@src/themes/variables` folder. Each file represents a token category.
 - Show token variations in dedicated stories
 
 ### Theme Support
 
 - Configure theme provider in preview.js
 - Create stories for each theme variant
-- Test components across all supported themes
+- Test components across all supported themes (light and dark) using the `<ThemeProviderR2>` component to enforce a specific theme.
 - Document theme-specific behavior
 
 ## Performance
