@@ -12,7 +12,10 @@ import {
   fontSizes,
   fontWeights,
 } from "../../themes/variables/typography.stylex";
-import { surfaceVariants } from "../../themes/variants/surface.stylex";
+import {
+  surfaceInteractiveVariants,
+  surfaceVariants,
+} from "../../themes/variants/surface.stylex";
 import {
   accentThemes,
   AccentThemes,
@@ -83,6 +86,7 @@ const Button = ({
     flex.centered,
     styles.button,
     variant && surfaceVariants[variant],
+    variant && surfaceInteractiveVariants[variant],
     sizeStyles[size],
   );
   return (

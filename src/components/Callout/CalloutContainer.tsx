@@ -10,36 +10,37 @@ import { fontSizes } from "../../themes/variables/typography.stylex";
 import { space } from "../../themes/variables/spacing.stylex";
 import { radius } from "../../themes/variables/radius.stylex";
 import { flex } from "../../themes/variants/flex.stylex";
+import { surfaceVariants } from "../../themes/variants/surface.stylex";
 
 /**
  * I'd use the shared surface variants, but those have interaction baked in.
  * So this is a copy of that without those CSS selectors.
  * And it requires less variants technically (like no ghost).
  */
-export const surfaceVariants = stylex.create({
-  // solid: {
-  //   backgroundColor: accent[12],
-  //   color: accent[1],
-  // },
-  soft: {
-    backgroundColor: accent["alpha-8"],
-    color: accent[3],
-  },
-  surface: {
-    backgroundColor: accent["alpha-3"],
-    borderWidth: "1.5px",
-    borderStyle: "solid",
-    borderColor: accent[9],
-    color: accent[9],
-  },
-  outline: {
-    backgroundColor: "transparent",
-    borderWidth: "1.5px",
-    borderStyle: "solid",
-    borderColor: accent[9],
-    color: accent[9],
-  },
-});
+// export const surfaceVariants = stylex.create({
+//   // solid: {
+//   //   backgroundColor: accent[12],
+//   //   color: accent[1],
+//   // },
+//   soft: {
+//     backgroundColor: accent["alpha-8"],
+//     color: accent[3],
+//   },
+//   surface: {
+//     backgroundColor: accent["alpha-3"],
+//     borderWidth: "1.5px",
+//     borderStyle: "solid",
+//     borderColor: accent[9],
+//     color: accent[9],
+//   },
+//   outline: {
+//     backgroundColor: "transparent",
+//     borderWidth: "1.5px",
+//     borderStyle: "solid",
+//     borderColor: accent[9],
+//     color: accent[9],
+//   },
+// });
 
 const sizeStyles = stylex.create({
   1: {
