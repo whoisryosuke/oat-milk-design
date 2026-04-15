@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import Tooltip from "./Tooltip";
+import Text from "../Text/Text";
 import Stack from "../Stack/Stack";
 import { surfaceVariants } from "../../themes/variants/surface.stylex";
 
@@ -16,7 +17,9 @@ export const Default: Story = {
   render: () => (
     <Stack flexDirection="column" gap="1rem" alignItems="center">
       <Tooltip.Trigger target="example">Popup!</Tooltip.Trigger>
-      <Tooltip.Popup id="example">What's up</Tooltip.Popup>
+      <Tooltip.Popup id="example">
+        <Text>What's up</Text>
+      </Tooltip.Popup>
     </Stack>
   ),
 };
