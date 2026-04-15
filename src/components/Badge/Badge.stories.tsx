@@ -70,7 +70,7 @@ export const OutlineVariant: Story = {
 };
 export const AllVariant: Story = {
   render: () => (
-    <Stack>
+    <Stack flexDirection="column" gap="1rem" alignItems="center">
       <Badge variant="soft">Soft</Badge>
       <Badge variant="solid">Solid</Badge>
       <Badge variant="outline">Outline</Badge>
