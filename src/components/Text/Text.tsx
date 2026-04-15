@@ -13,13 +13,14 @@ import {
 import { responsive } from "../../themes/variants/responsive.stylex";
 import cx from "classnames";
 import { TextStyles } from "../../themes/tokens";
+import { gray } from "../../themes/variables/gray.stylex";
 
 const styles = stylex.create({
   text: {
     fontFamily: fonts.body,
     fontWeight: fontWeights["--oat-font-weight-medium"],
     lineHeight: 1.5,
-    color: colors["--oat-mauve-12"],
+    color: gray[12],
     margin: 0,
     padding: 0,
   },

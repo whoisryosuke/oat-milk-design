@@ -1,6 +1,6 @@
 import { props } from "@stylexjs/stylex";
 import { useThemeStore } from "../../store/app";
-import { darkTheme } from "../../themes/variables/colors.stylex";
+import { darkTheme, lightTheme } from "../../themes/variables/colors.stylex";
 import { ThemeOptions } from "../../themes";
 import { CSSProperties } from "react";
 import {
@@ -23,7 +23,11 @@ export function ThemeProviderR2({
   const theme = userTheme ?? storeTheme;
   const uiScaleTheme =
     uiScale && uiScale in uiScaleThemes ? uiScaleThemes[uiScale] : undefined;
-  const sx = props(theme == "dark" && darkTheme, uiScaleTheme);
+  const sx = props(
+    theme == "dark" && darkTheme,
+    theme == "light" && lightTheme,
+    uiScaleTheme,
+  );
 
   return (
     <div className={sx.className} style={sx.style}>
