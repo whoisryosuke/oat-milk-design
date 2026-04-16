@@ -50,15 +50,15 @@ export const Default: Story = {
   },
 };
 
-// Size variants
-export const Size1: Story = {
-  args: { size: 1, children: "Size 1" },
-};
-export const Size2: Story = {
-  args: { size: 2, children: "Size 2" },
-};
-export const Size3: Story = {
-  args: { size: 3, children: "Size 3" },
+// All sizes
+export const AllSizes: Story = {
+  render: () => (
+    <Stack flexDirection="column" gap="1rem" alignItems="center">
+      <Badge size={1}>Size 1</Badge>
+      <Badge size={2}>Size 2</Badge>
+      <Badge size={3}>Size 3</Badge>
+    </Stack>
+  ),
 };
 
 // Variants
