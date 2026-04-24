@@ -1,0 +1,78 @@
+/*
+* Oat Milk - CSS Variables
+* Contains all design tokens except color, which are separate.
+*/
+
+:root {
+  /*------ Typography ------*/
+  --oat-font-family-body:
+    "IBM Plex Mono", "Inter Tight", Helvetiva Neue, Helvetica, Arial, sans-serif;
+  --oat-font-family-heading:
+    "IBM Plex Mono", "Hubot Sans", Montserrat, Helvetica, Arial, sans-serif;
+  --oat-font-family-monospace: "'IBM Plex Mono', 'Roboto Mono', Menlo, monospace";
+  --oat-font-weight-medium: 400;
+  --oat-font-weight-bold: 700;
+
+  --oat-font-size-0: 12px;
+  --oat-font-size-1: 14px;
+  --oat-font-size-2: 16px;
+  --oat-font-size-3: 20px;
+  --oat-font-size-4: 24px;
+  --oat-font-size-5: 32px;
+  --oat-font-size-6: 48px;
+  --oat-font-size-7: 64px;
+  --oat-font-size-8: 96px;
+
+  /*------ Spacing ------*/
+  --oat-ui-scale: 1;
+
+  --oat-space-1: calc(4px * var(--oat-ui-scale));
+  --oat-space-2: calc(8px * var(--oat-ui-scale));
+  --oat-space-3: calc(12px * var(--oat-ui-scale));
+  --oat-space-4: calc(16px * var(--oat-ui-scale));
+  --oat-space-5: calc(24px * var(--oat-ui-scale));
+  --oat-space-6: calc(32px * var(--oat-ui-scale));
+  --oat-space-7: calc(40px * var(--oat-ui-scale));
+  --oat-space-8: calc(48px * var(--oat-ui-scale));
+  --oat-space-9: calc(64px * var(--oat-ui-scale));
+  --oat-space-10: calc(96px * var(--oat-ui-scale));
+  --oat-space-11: calc(128px * var(--oat-ui-scale));
+  --oat-space-12: calc(256px * var(--oat-ui-scale));
+
+  /*------ Columns ------*/
+  --oat-col-0: 256px;
+  --oat-col-1: 288px;
+  --oat-col-2: 320px;
+  --oat-col-3: 384px;
+  --oat-col-4: 448px;
+  --oat-col-5: 512px;
+  --oat-col-6: 576px;
+  --oat-col-7: 672px;
+  --oat-col-8: 768px;
+  --oat-col-9: 896px;
+  --oat-col-10: 1024px;
+  --oat-col-11: 1152px;
+  --oat-col-12: 1280px;
+
+  /*------ Radius ------*/
+  --oat-radius-factor: 1;
+  --oat-radius-1: calc(3px * var(--oat-ui-scale) * var(--oat-radius-factor));
+  --oat-radius-2: calc(4px * var(--oat-ui-scale) * var(--oat-radius-factor));
+  --oat-radius-3: calc(6px * var(--oat-ui-scale) * var(--oat-radius-factor));
+  --oat-radius-4: calc(8px * var(--oat-ui-scale) * var(--oat-radius-factor));
+  --oat-radius-5: calc(12px * var(--oat-ui-scale) * var(--oat-radius-factor));
+  --oat-radius-6: calc(16px * var(--oat-ui-scale) * var(--oat-radius-factor));
+
+  /*------ Blur ------*/
+  --oat-blur-radius-0: 0px;
+  --oat-blur-radius-1: 4px;
+  --oat-blur-radius-2: 12px;
+  --oat-blur-radius-3: 36px;
+  --oat-blur-radius-4: 48px;
+  --oat-blur-radius-5: 64px;
+  --oat-blur-radius-6: 128px;
+  --oat-blur-mask-0: 0.1;
+  --oat-blur-mask-1: 0.25;
+  --oat-blur-mask-2: 0.5;
+  --oat-blur-mask-3: 0.9;
+}
