@@ -8,7 +8,7 @@ type Props = InputProps & {
 
 const InputWithLabel = ({ label, name, ...props }: Props) => {
   return (
-    <Stack vertical>
+    <Stack>
       <InputLabel>{label}</InputLabel>
       <Input name={name} px={2} py={2} {...props} />
     </Stack>
