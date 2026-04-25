@@ -1,4 +1,2 @@
-/* Placeholder to ensure Vite emits a CSS asset for StyleX aggregation. */
-:root {
-  --stylex-injection: 0;
-}
+/* Placeholder to ensure Vite emits a CSS asset for Panda CSS */
+@layer reset, base, tokens, recipes, utilities;

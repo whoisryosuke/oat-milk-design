@@ -21,15 +21,13 @@
     "noFallthroughCasesInSwitch": true,
 
     "paths": {
-      "@/assets/*": ["./src/assets/*"],
-      "@/components/*": ["./src/components/*"],
-      "@/store/*": ["./src/store/*"],
-      "@/utils/*": ["./src/utils/*"]
+      "@/*": ["./src/*"],
+      "styled-system/*": ["./styled-system/*"]
     },
 
     "types": ["vitest/globals"]
   },
-  "include": ["src"],
+  "include": ["src", "styled-system"],
   "exclude": ["**/*.stories.tsx"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

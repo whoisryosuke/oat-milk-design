@@ -4,6 +4,7 @@ import AppWrapper from "../src/components/AppWrapper";
 import Box from "../src/components/Box/Box";
 import LightModeToggleButton from "../src/components/ThemeProvider/LightModeToggleButton";
 import * as stylex from "@stylexjs/stylex";
+import "../src/index.css";
 
 const styles = stylex.create({
   toggle: {

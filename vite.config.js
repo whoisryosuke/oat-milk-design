@@ -9,7 +9,6 @@ import { name } from "./package.json";
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    tsconfigPaths(),
     stylex.vite({
       // StyleX configuration options
       useCSSLayers: true,
@@ -19,6 +18,7 @@ export default defineConfig({
     }),
     react(),
     dts(),
+    tsconfigPaths(),
   ],
   test: {
     globals: true,

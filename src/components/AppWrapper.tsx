@@ -13,7 +13,7 @@ const AppWrapper = ({ theme, uiScale, children }: PropsWithChildren<Props>) => {
   return (
     <ThemeProvider>
       <ThemeProviderR2 theme={theme} uiScale={uiScale}>
-        {children}
+        <div className={theme == "dark" ? "dark" : ""}>{children}</div>
       </ThemeProviderR2>
     </ThemeProvider>
   );
