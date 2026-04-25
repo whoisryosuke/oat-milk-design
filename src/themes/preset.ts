@@ -1,0 +1,25 @@
+import type { Preset } from "@pandacss/types";
+import { breakpoints } from "./tokens/breakpoints";
+import { containerSizes } from "./tokens/containers";
+import { keyframes } from "./tokens/keyframes";
+import { tokens } from "./tokens/tokens";
+import { textStyles } from "./tokens/typography";
+import { semanticColors } from "./tokens/colors";
+
+const definePreset = <T extends Preset>(config: T) => config;
+
+export const oatMilkPreset = definePreset({
+  name: "oat-milk-preset",
+  theme: {
+    keyframes,
+    breakpoints,
+    tokens,
+    textStyles,
+    containerSizes,
+    semanticTokens: {
+      colors: semanticColors,
+    },
+  },
+});
+
+export default oatMilkPreset;
