@@ -6,9 +6,11 @@
     "watch": "pnpm --filter @whoisryosuke/oat-milk-styled-system run watch",
     "dev": "pnpm --filter @whoisryosuke/oat-milk-design run storybook",
     "build": "pnpm -r run build",
-    "lint": "pnpm -r run lint"
+    "lint": "pnpm -r run lint",
+    "tsx": "tsx"
   },
   "devDependencies": {
+    "tsx": "^4.21.0",
     "typescript": "^5.0.0"
   },
   "keywords": [],

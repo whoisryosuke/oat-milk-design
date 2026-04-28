@@ -23,7 +23,6 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 4200",
     "build-storybook": "storybook build",
-    "tsx": "tsx",
     "test": "vitest",
     "test:run": "vitest run"
   },
@@ -59,7 +58,6 @@
     "jsdom": "^29.0.2",
     "prettier": "^3.7.4",
     "storybook": "10.1.10",
-    "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.0",
     "vite-plugin-dts": "^4.5.4",
