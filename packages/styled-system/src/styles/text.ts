@@ -3,69 +3,69 @@ import { defineTextStyles } from "@pandacss/dev";
 export const textStyles = defineTextStyles({
   billboard: {
     value: {
-      fontSize: "8xl",
+      fontSize: 11,
       fontWeight: "bold",
       lineHeight: 1,
     },
   },
   title: {
     value: {
-      fontSize: "7xl",
+      fontSize: 10,
       fontWeight: "bold",
       lineHeight: 1,
     },
   },
   h1: {
     value: {
-      fontSize: "4xl",
+      fontSize: 8,
       fontWeight: "bold",
       lineHeight: 1,
     },
   },
   h2: {
     value: {
-      fontSize: "3xl",
+      fontSize: 7,
       fontWeight: "bold",
       lineHeight: 1,
     },
   },
   h3: {
     value: {
-      fontSize: "2xl",
+      fontSize: 6,
       fontWeight: "bold",
       lineHeight: 1,
     },
   },
   h4: {
     value: {
-      fontSize: "xl",
+      fontSize: 5,
       fontWeight: "bold",
       lineHeight: 1,
     },
   },
   h5: {
     value: {
-      fontSize: "lg",
+      fontSize: 4,
       fontWeight: "bold",
       lineHeight: 1,
     },
   },
   h6: {
     value: {
-      fontSize: "md",
+      fontSize: 3,
       fontWeight: "bold",
       lineHeight: 1,
     },
   },
   p: {
     value: {
-      fontSize: "md",
+      fontSize: 3,
       lineHeight: 1.5,
     },
   },
   label: {
     value: {
-      fontSize: "sm",
+      fontSize: 2,
       lineHeight: 1.5,
     },
   },
