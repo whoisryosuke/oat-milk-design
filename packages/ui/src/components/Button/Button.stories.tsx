@@ -42,11 +42,21 @@ export const AllSizes: Story = {
 export const AllVariants: Story = {
   render: () => (
     <Stack flexDirection="column" gap="1rem">
-      <Button surface="solid">Buy now</Button>
-      <Button surface="soft">Buy now</Button>
-      <Button surface="surface">Buy now</Button>
-      <Button surface="outline">Buy now</Button>
-      <Button surface="ghost">Buy now</Button>
+      <Button surface="solid" colorPalette="blue">
+        Buy now
+      </Button>
+      <Button surface="soft" colorPalette="blue">
+        Buy now
+      </Button>
+      <Button surface="surface" colorPalette="blue">
+        Buy now
+      </Button>
+      <Button surface="outline" colorPalette="blue">
+        Buy now
+      </Button>
+      <Button surface="ghost" colorPalette="blue">
+        Buy now
+      </Button>
     </Stack>
   ),
 };
