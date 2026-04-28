@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import Stack from "../Stack/Stack";
 import Badge, { sizeStyles } from "./Badge";
 import { surfaceVariants } from "../../themes/variants/surface.stylex";
 import {
   accentThemes,
   AccentThemes,
 } from "../../themes/variables/accent.stylex";
+import { Stack } from "@whoisryosuke/oat-milk-styled-system/jsx";
 
 const meta: Meta<typeof Badge> = {
   title: "Components/Badge",
