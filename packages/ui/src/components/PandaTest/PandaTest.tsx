@@ -8,7 +8,7 @@ const PandaTest = (props: Props) => {
   return (
     <Flex
       className={css({
-        color: "crimson.3",
+        color: "crimson.9",
       })}
     >
       PandaTest
