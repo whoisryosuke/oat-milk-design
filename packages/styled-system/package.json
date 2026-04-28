@@ -1,0 +1,50 @@
+{
+  "name": "@whoisryosuke/oat-milk-styled-system",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "prepare": "panda codegen",
+    "new": "panda init",
+    "emit-pkg": "panda emit-pkg"
+  },
+  "keywords": [],
+  "author": "whoisryosuke",
+  "license": "MIT",
+  "devDependencies": {
+    "@pandacss/dev": "^1.10.0",
+    "@pandacss/types": "^1.10.0",
+    "@types/react": "^19.2.7",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "exports": {
+    "./css": {
+      "types": "./css/index.d.ts",
+      "require": "./css/index.mjs",
+      "import": "./css/index.mjs"
+    },
+    "./tokens": {
+      "types": "./tokens/index.d.ts",
+      "require": "./tokens/index.mjs",
+      "import": "./tokens/index.mjs"
+    },
+    "./types": {
+      "types": "./types/index.d.ts",
+      "require": "./types/index.mjs",
+      "import": "./types/index.mjs"
+    },
+    "./patterns": {
+      "types": "./patterns/index.d.ts",
+      "require": "./patterns/index.mjs",
+      "import": "./patterns/index.mjs"
+    },
+    "./jsx": {
+      "types": "./jsx/index.d.ts",
+      "require": "./jsx/index.mjs",
+      "import": "./jsx/index.mjs"
+    },
+    "./styles.css": "./styles.css"
+  }
+}
