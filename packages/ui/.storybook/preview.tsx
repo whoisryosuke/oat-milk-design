@@ -52,7 +52,18 @@ const preview: Preview = {
           theme={context.globals.backgrounds.value}
           // uiScale={context.globals.uiScale}
         >
-          <Story />
+          <Box
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "auto",
+              position: "absolute",
+              inset: 0,
+            }}
+          >
+            <Story />
+          </Box>
         </AppWrapper>
       );
     },
