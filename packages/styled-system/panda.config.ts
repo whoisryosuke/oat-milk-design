@@ -1,5 +1,5 @@
 import { defineConfig } from "@pandacss/dev";
-import oatMilkPreset from "./themes/preset";
+import oatMilkPreset from "./src/preset";
 
 export default defineConfig({
   presets: [oatMilkPreset],
@@ -19,7 +19,7 @@ export default defineConfig({
   },
 
   // The output directory for your css system
-  outdir: "./",
+  outdir: "dist",
 
   // Generates JSX utilities for React
   jsxFramework: "react",
