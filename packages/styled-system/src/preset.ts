@@ -6,6 +6,7 @@ import { tokens } from "./tokens/tokens";
 import { textStyles } from "./tokens/typography";
 import { semanticColors } from "./tokens/colors";
 import text from "./recipes/Text.recipe";
+import buttonRecipe from "./recipes/button.recipe";
 
 const definePreset = <T extends Preset>(config: T) => config;
 
@@ -17,7 +18,7 @@ export const oatMilkPreset = definePreset({
     tokens,
     textStyles,
     containerSizes,
-    recipes: { text },
+    recipes: { text, button: buttonRecipe },
     semanticTokens: {
       colors: semanticColors,
     },

@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { fn } from "storybook/test";
 
-import Button from "./Button";
-import Stack from "../Stack/Stack";
+import Button, { ButtonProps } from "./Button";
 import { BiGame } from "react-icons/bi";
+import { Stack } from "@whoisryosuke/oat-milk-styled-system/jsx";
 
 const meta = {
   title: "Components/Button",
   component: Button,
   tags: ["autodocs"],
   args: { onClick: fn() },
-} satisfies Meta<typeof Button>;
+} satisfies Meta<ButtonProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -23,7 +23,7 @@ export const Default: Story = {
 
 export const Large: Story = {
   args: {
-    size: 4,
+    size: "4",
     children: "Button",
   },
 };
@@ -31,10 +31,10 @@ export const Large: Story = {
 export const AllSizes: Story = {
   render: () => (
     <Stack flexDirection="column" gap="1rem" alignItems="center">
-      <Button size={1}>Buy now</Button>
-      <Button size={2}>Buy now</Button>
-      <Button size={3}>Buy now</Button>
-      <Button size={4}>Buy now</Button>
+      <Button size={"1"}>Buy now</Button>
+      <Button size={"2"}>Buy now</Button>
+      <Button size={"3"}>Buy now</Button>
+      <Button size={"4"}>Buy now</Button>
     </Stack>
   ),
 };
@@ -42,11 +42,11 @@ export const AllSizes: Story = {
 export const AllVariants: Story = {
   render: () => (
     <Stack flexDirection="column" gap="1rem">
-      <Button variant="solid">Buy now</Button>
-      <Button variant="soft">Buy now</Button>
-      <Button variant="surface">Buy now</Button>
-      <Button variant="outline">Buy now</Button>
-      <Button variant="ghost">Buy now</Button>
+      <Button surface="solid">Buy now</Button>
+      <Button surface="soft">Buy now</Button>
+      <Button surface="surface">Buy now</Button>
+      <Button surface="outline">Buy now</Button>
+      <Button surface="ghost">Buy now</Button>
     </Stack>
   ),
 };
@@ -54,13 +54,13 @@ export const AllVariants: Story = {
 export const Colors: Story = {
   render: () => (
     <Stack flexDirection="column" gap="1rem">
-      <Button variant="surface" color="crimson">
+      <Button surface="surface" color="crimson">
         Buy now
       </Button>
-      <Button variant="surface" color="green">
+      <Button surface="surface" color="green">
         Buy now
       </Button>
-      <Button variant="surface" color="orange">
+      <Button surface="surface" color="orange">
         Buy now
       </Button>
     </Stack>
