@@ -1,5 +1,5 @@
 import { defineRecipe } from "@pandacss/dev";
-import { surfaceVariants } from "../variants/surface";
+import { surfaceInteractiveVariants } from "../variants/surface";
 
 const buttonRecipe = defineRecipe({
   className: "button",
@@ -18,7 +18,7 @@ const buttonRecipe = defineRecipe({
     lineHeight: 2,
   },
   variants: {
-    surface: surfaceVariants,
+    surface: surfaceInteractiveVariants,
     size: {
       1: {
         fontSize: 1,
