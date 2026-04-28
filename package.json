@@ -3,7 +3,8 @@
   "version": "4.2.0",
   "private": true,
   "scripts": {
-    "dev": "pnpm -r run dev",
+    "watch": "pnpm --filter @whoisryosuke/oat-milk-styled-system run watch",
+    "dev": "pnpm --filter @whoisryosuke/oat-milk-design run storybook",
     "build": "pnpm -r run build",
     "lint": "pnpm -r run lint"
   },
