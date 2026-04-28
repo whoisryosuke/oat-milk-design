@@ -1,5 +1,6 @@
 import { PropsWithChildren } from "react";
 import { ThemeOptions } from "../themes";
+import { Box } from "@whoisryosuke/oat-milk-styled-system/jsx";
 
 type Props = {
   theme?: ThemeOptions;
@@ -7,7 +8,7 @@ type Props = {
 };
 
 const AppWrapper = ({ theme, children }: PropsWithChildren<Props>) => {
-  return <div className={theme == "dark" ? "dark" : ""}>{children}</div>;
+  return <Box className={theme == "dark" ? "dark" : ""}>{children}</Box>;
 };
 
 export default AppWrapper;

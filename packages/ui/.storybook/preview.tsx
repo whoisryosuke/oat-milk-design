@@ -5,22 +5,7 @@ import LightModeToggleButton from "../src/components/ThemeProvider/LightModeTogg
 import "../src/index.css";
 import { css } from "@whoisryosuke/oat-milk-styled-system/css";
 import { Box } from "@whoisryosuke/oat-milk-styled-system/jsx";
-
-const toggle = css({
-  position: "absolute",
-  right: 0,
-  top: 0,
-  zIndex: 710,
-});
-const content = css({
-  backgroundColor: "var(--oat-mauve-1)",
-  color: "var(--oat-mauve-12)",
-  position: "absolute",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  inset: 0,
-});
+import { semanticColors } from "../../styled-system/src/tokens/colors";
 
 const preview: Preview = {
   parameters: {
@@ -30,22 +15,17 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
+
+    backgrounds: {
+      options: {
+        // 👇 Default options
+        dark: { name: "Dark", value: semanticColors.gray["1"].value._dark },
+        light: { name: "Light", value: semanticColors.gray["1"].value.base },
+      },
+    },
   },
 
   globalTypes: {
-    theme: {
-      name: "Theme",
-      description: "Global theme for components",
-      defaultValue: "dark",
-      toolbar: {
-        icon: "paintbrush",
-        items: [
-          { value: "light", title: "Light" },
-          { value: "dark", title: "Dark" },
-        ],
-        dynamicTitle: true,
-      },
-    },
     uiScale: {
       name: "UI Scale",
       description: "Adjust the overall scale of the UI",
@@ -62,20 +42,20 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    theme: "dark",
+    backgrounds: "dark",
   },
 
   decorators: [
-    (Story, context) => (
-      <AppWrapper
-        theme={context.globals.theme}
-        uiScale={context.globals.uiScale}
-      >
-        <Box className={content}>
+    (Story, context) => {
+      return (
+        <AppWrapper
+          theme={context.globals.backgrounds.value}
+          // uiScale={context.globals.uiScale}
+        >
           <Story />
-        </Box>
-      </AppWrapper>
-    ),
+        </AppWrapper>
+      );
+    },
   ],
 };
 
