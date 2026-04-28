@@ -6,7 +6,6 @@ import {
   badge,
   BadgeVariantProps,
 } from "@whoisryosuke/oat-milk-styled-system/recipes";
-import { PropsWithChildren } from "react";
 
 type Props = BadgeVariantProps & {};
 export type BadgeProps = StyledComponent<"span", Props>;
