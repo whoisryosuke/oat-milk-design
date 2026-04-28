@@ -1,7 +1,8 @@
 import { defineConfig } from "@pandacss/dev";
+import preset from "@whoisryosuke/oat-milk-styled-system/preset";
 
 export default defineConfig({
-  //   presets: [oatMilkPreset],
+  presets: [preset],
 
   // Whether to use css reset
   //   preflight: true,

@@ -20,6 +20,10 @@
     "react": ">=19"
   },
   "exports": {
+    "./preset": {
+      "types": "./themes/preset.ts",
+      "import": "./themes/preset.ts"
+    },
     "./css": {
       "types": "./css/index.d.ts",
       "require": "./css/index.mjs",
