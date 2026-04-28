@@ -5,23 +5,14 @@ import {
 } from "../variants/surface";
 
 const badgeRecipe = defineRecipe({
-  className: "button",
+  className: "badge",
   base: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-
-    fontFamily: "body",
-    gap: 2,
-    fontWeight: "bold",
-    color: "gray.12",
-    backgroundColor: "gray.2",
+    margin: 0,
+    padding: 2,
     borderRadius: 1,
-    borderWidth: 0,
-    lineHeight: 2,
   },
   variants: {
-    surface: surfaceInteractiveVariants,
+    surface: surfaceVariants,
     size: {
       1: {
         fontSize: 1,
@@ -39,6 +30,11 @@ const badgeRecipe = defineRecipe({
         padding: 2,
       },
     },
+  },
+
+  defaultVariants: {
+    surface: "surface",
+    size: 1,
   },
 });
 

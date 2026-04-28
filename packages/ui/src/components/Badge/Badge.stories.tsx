@@ -1,11 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import Badge, { sizeStyles } from "./Badge";
+import Badge from "./Badge";
 import { surfaceVariants } from "../../themes/variants/surface.stylex";
-import {
-  accentThemes,
-  AccentThemes,
-} from "../../themes/variables/accent.stylex";
+
 import { Stack } from "@whoisryosuke/oat-milk-styled-system/jsx";
+import { surfaceInteractiveVariants } from "../../../../styled-system/src/variants/surface";
+import badgeRecipe from "../../../../styled-system/src/recipes/badge.recipe";
+import {
+  colors,
+  semanticColors,
+} from "../../../../styled-system/src/tokens/colors";
 
 const meta: Meta<typeof Badge> = {
   title: "Components/Badge",
@@ -17,15 +20,15 @@ const meta: Meta<typeof Badge> = {
   argTypes: {
     size: {
       control: { type: "select" },
-      options: Object.keys(sizeStyles),
+      options: Object.keys(badgeRecipe.variants.size),
       description: "Badge size",
       table: {
         defaultValue: { summary: "1" },
       },
     },
-    variant: {
+    surface: {
       control: { type: "select" },
-      options: Object.keys(surfaceVariants) as Array<
+      options: Object.keys(surfaceInteractiveVariants) as Array<
         keyof typeof surfaceVariants
       >,
       description: "Surface variant",
@@ -33,9 +36,19 @@ const meta: Meta<typeof Badge> = {
         defaultValue: { summary: "soft" },
       },
     },
-    color: {
+    // color: {
+    //   control: { type: "select" },
+    //   options: Object.keys(semanticColors).reduce((merge, prev) => {
+    //     const colorSlots = new Array(12)
+    //       .fill(0)
+    //       .map((_, index) => `${prev}.${index + 1}`);
+    //     return [...merge, ...colorSlots];
+    //   }, []),
+    //   description: "Accent theme",
+    // },
+    colorPalette: {
       control: { type: "select" },
-      options: Object.keys(accentThemes) as Array<keyof typeof accentThemes>,
+      options: Object.keys(semanticColors),
       description: "Accent theme",
     },
   },
@@ -54,35 +67,43 @@ export const Default: Story = {
 export const AllSizes: Story = {
   render: () => (
     <Stack flexDirection="column" gap="1rem" alignItems="center">
-      <Badge size={1}>Size 1</Badge>
-      <Badge size={2}>Size 2</Badge>
-      <Badge size={3}>Size 3</Badge>
+      <Badge size={"1"}>Size 1</Badge>
+      <Badge size={"2"}>Size 2</Badge>
+      <Badge size={"3"}>Size 3</Badge>
     </Stack>
   ),
 };
 
 // Variants
 export const SoftVariant: Story = {
-  args: { variant: "soft", children: "Soft" },
+  args: { surface: "soft", children: "Soft" },
 };
 export const OutlineVariant: Story = {
-  args: { variant: "outline", children: "Hard" },
+  args: { surface: "outline", children: "Hard" },
 };
 export const AllVariant: Story = {
-  render: () => (
+  render: (args) => (
     <Stack flexDirection="column" gap="1rem" alignItems="center">
-      <Badge variant="soft">Soft</Badge>
-      <Badge variant="solid">Solid</Badge>
-      <Badge variant="outline">Outline</Badge>
-      <Badge variant="ghost">Ghost</Badge>
+      <Badge {...args} surface="soft">
+        Soft
+      </Badge>
+      <Badge {...args} surface="solid">
+        Solid
+      </Badge>
+      <Badge {...args} surface="outline">
+        Outline
+      </Badge>
+      <Badge {...args} surface="ghost">
+        Ghost
+      </Badge>
     </Stack>
   ),
 };
 
 // Color variants
 export const RedColor: Story = {
-  args: { color: "red", children: "Red" },
+  args: { colorPalette: "red", surface: "solid", children: "Red" },
 };
 export const GreenColor: Story = {
-  args: { color: "green", children: "Green" },
+  args: { colorPalette: "green", children: "Green" },
 };
