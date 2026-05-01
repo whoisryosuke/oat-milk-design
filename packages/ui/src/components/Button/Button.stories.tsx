@@ -61,7 +61,7 @@ export const AllVariants: Story = {
   ),
 };
 
-export const Colors: Story = {
+export const TextColors: Story = {
   render: () => (
     <Stack flexDirection="column" gap="1rem">
       <Button surface="surface" color="crimson">
