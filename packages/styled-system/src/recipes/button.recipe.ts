@@ -42,6 +42,10 @@ const buttonRecipe = defineRecipe({
       },
     },
   },
+  defaultVariants: {
+    surface: "solid",
+    size: 2,
+  },
 });
 
 export default buttonRecipe;
