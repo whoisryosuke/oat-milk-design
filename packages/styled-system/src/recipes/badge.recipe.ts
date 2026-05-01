@@ -10,6 +10,7 @@ const badgeRecipe = defineRecipe({
     margin: 0,
     padding: 2,
     borderRadius: 1,
+    fontFamily: "body",
   },
   variants: {
     surface: surfaceVariants,
