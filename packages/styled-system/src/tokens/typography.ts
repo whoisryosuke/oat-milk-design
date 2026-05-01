@@ -90,6 +90,18 @@ export const fonts: Tokens["fonts"] = {
   },
 };
 
+export const fontsSemantic = {
+  body: {
+    value: "{fonts.sans}",
+  },
+  heading: {
+    value: "{fonts.sans}",
+  },
+  code: {
+    value: "{fonts.mono}",
+  },
+};
+
 export const textStyles: TextStyles = {
   xs: {
     value: {
