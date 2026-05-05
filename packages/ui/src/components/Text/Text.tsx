@@ -4,8 +4,8 @@ import {
 } from "@whoisryosuke/oat-milk-styled-system/jsx";
 import { text } from "@whoisryosuke/oat-milk-styled-system/recipes";
 
-type Props = {};
-export type TextProps = StyledComponent<"p", Props>;
+export type TextProps = {};
+export type TextComponentType = StyledComponent<"p", TextProps>;
 
 const Text = styled("p", text);
 

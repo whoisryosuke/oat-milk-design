@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import Tooltip from "./Tooltip";
 import Text from "../Text/Text";
-import Stack from "../Stack/Stack";
 import { surfaceVariants } from "../../themes/variants/surface.stylex";
+import { Stack } from "@whoisryosuke/oat-milk-styled-system/jsx";
 
 const meta: Meta<typeof Tooltip.Popup> = {
   title: "Components/Tooltip",

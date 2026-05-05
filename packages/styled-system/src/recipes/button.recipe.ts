@@ -13,7 +13,7 @@ const buttonRecipe = defineRecipe({
     fontWeight: "bold",
     color: "gray.12",
     backgroundColor: "gray.2",
-    borderRadius: 1,
+    borderRadius: 2,
     borderWidth: 0,
     lineHeight: 2,
   },

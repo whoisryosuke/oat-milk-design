@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import Textarea from "./TextArea";
-import Stack from "../Stack/Stack";
 import { surfaceVariants } from "../../themes/variants/surface.stylex";
+import { Stack } from "@whoisryosuke/oat-milk-styled-system/jsx";
 
 const meta: Meta<typeof Textarea> = {
   title: "Components/Textarea",

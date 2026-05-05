@@ -1,32 +1,9 @@
 import { Dispatch, MouseEvent } from "react";
-import styled from "@emotion/styled";
 import Button from "../Button/Button";
-import Stack from "../Stack/Stack";
 import InputLabel from "../Input/InputLabel";
+import { Stack, StackProps } from "@whoisryosuke/oat-milk-styled-system/jsx";
 
-const ButtonGroupContainer = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-
-  & button {
-    flex: 1;
-    border-radius: 0;
-    border-right: 0;
-    justify-content: center;
-  }
-  & button:first-child {
-    border-top-left-radius: ${({ theme }) => theme.radius[0]};
-    border-bottom-left-radius: ${({ theme }) => theme.radius[0]};
-  }
-  & button:last-child {
-    border-right: 1.5px solid ${({ theme }) => theme.colors.border};
-    border-top-right-radius: ${({ theme }) => theme.radius[0]};
-    border-bottom-right-radius: ${({ theme }) => theme.radius[0]};
-  }
-`;
-
-type Props = {
+type Props = StackProps & {
   label?: string;
   buttons: string[];
   currentButton: string;
@@ -36,19 +13,26 @@ type Props = {
 const ButtonGroup = ({
   label,
   buttons,
+  borderRadius = "2",
   currentButton,
   setCurrentButton,
+  direction = "row",
   ...props
 }: Props) => {
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     setCurrentButton(e.currentTarget.name);
   };
 
+  const numButtonsForArray = buttons.length - 1;
+  const isFirst = (index: number) => index == 0;
+  const isLast = (index: number) => index == numButtonsForArray;
+  const isMiddle = (index: number) => index < numButtonsForArray && index > 0;
+
   return (
-    <Stack vertical>
+    <Stack direction="column">
       {label && <InputLabel>{label}</InputLabel>}
-      <ButtonGroupContainer {...props}>
-        {buttons.map((label) => (
+      <Stack width="100%" direction={direction} gap={0} {...props}>
+        {buttons.map((label, index) => (
           <Button
             key={label}
             name={label}
@@ -58,11 +42,19 @@ const ButtonGroup = ({
             data-pressed={currentButton == label}
             px={3}
             py={2}
+            flex={1}
+            justifyContent="center"
+            borderRadius={0}
+            borderRight={isLast(index) ? 0 : "1"}
+            borderTopLeftRadius={isFirst(index) ? borderRadius : 0}
+            borderBottomLeftRadius={isFirst(index) ? borderRadius : 0}
+            borderTopRightRadius={isLast(index) ? borderRadius : 0}
+            borderBottomRightRadius={isLast(index) ? borderRadius : 0}
           >
             {label}
           </Button>
         ))}
-      </ButtonGroupContainer>
+      </Stack>
     </Stack>
   );
 };

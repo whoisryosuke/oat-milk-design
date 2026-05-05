@@ -1,10 +1,7 @@
-import { PropsWithChildren } from "react";
-import Text, { TextProps } from "../Text/Text";
+import Text, { TextComponentType } from "../Text/Text";
 
-type Props = TextProps;
-
-const InputLabel = (props: PropsWithChildren<Props>) => {
-  return <Text as="label" fontSize={1} color="text" {...props} />;
+const InputLabel: TextComponentType = (props) => {
+  return <Text as="label" fontSize={1} color="gray.10" {...props} />;
 };
 
 export default InputLabel;
