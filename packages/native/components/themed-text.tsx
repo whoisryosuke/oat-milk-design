@@ -1,12 +1,13 @@
-import { StyleSheet, Text, type TextProps } from 'react-native';
+import { StyleSheet, Text, TextStyle, type TextProps } from 'react-native';
 
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { ColorProp } from '@/constants/theme';
+import { TextStyleKeys, textStyles } from '@whoisryosuke/oat-milk-design-system/src/tokens/typography';
 
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
   darkColor?: string;
-  type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link';
+  type?: TextStyleKeys;
   color?: ColorProp;
 };
 
@@ -14,7 +15,7 @@ export function ThemedText({
   style,
   lightColor,
   darkColor,
-  type = 'default',
+  type = 'p',
   color = "gray-12",
   ...rest
 }: ThemedTextProps) {
@@ -24,11 +25,16 @@ export function ThemedText({
     <Text
       style={[
         { color: colorStyle },
-        type === 'default' ? styles.default : undefined,
+        type === 'billboard' ? styles.billboard : undefined,
         type === 'title' ? styles.title : undefined,
-        type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
-        type === 'subtitle' ? styles.subtitle : undefined,
-        type === 'link' ? styles.link : undefined,
+        type === 'h1' ? styles.h1 : undefined,
+        type === 'h2' ? styles.h2 : undefined,
+        type === 'h3' ? styles.h3 : undefined,
+        type === 'h4' ? styles.h4 : undefined,
+        type === 'h5' ? styles.h5 : undefined,
+        type === 'h6' ? styles.h6 : undefined,
+        type === 'p' ? styles.p : undefined,
+        type === 'label' ? styles.label : undefined,
         style,
       ]}
       {...rest}
@@ -37,27 +43,5 @@ export function ThemedText({
 }
 
 const styles = StyleSheet.create({
-  default: {
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  defaultSemiBold: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: '600',
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    lineHeight: 32,
-  },
-  subtitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    lineHeight: 30,
-    fontSize: 16,
-    color: '#0a7ea4',
-  },
+  ...textStyles as Record<string, TextStyle>,
 });

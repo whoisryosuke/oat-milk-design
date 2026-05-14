@@ -12,15 +12,67 @@ export const fontWeights = {
 export type FontWeightKeys = keyof typeof fontWeights;
 
 export const fontSizes = {
-    0: 12,
-    1: 14,
-    2: 16,
-    3: 20,
-    4: 24,
-    5: 32,
-    6: 48,
-    7: 64,
-    8: 96,
+    1: 12,
+    2: 14,
+    3: 16,
+    4: 20,
+    5: 24,
+    6: 32,
+    7: 48,
+    8: 64,
+    9: 96,
 };
 export type FontSizeRamp = keyof typeof fontSizes;
 
+
+export const textStyles = {
+    billboard: {
+        fontSize: fontSizes[9],
+        fontWeight: fontWeights.bold,
+        lineHeight: 1,
+    },
+    title: {
+        fontSize: fontSizes[8],
+        fontWeight: fontWeights.bold,
+        lineHeight: 1,
+    },
+    h1: {
+        fontSize: fontSizes[7],
+        fontWeight: fontWeights.bold,
+        lineHeight: 1,
+    },
+    h2: {
+        fontSize: fontSizes[6],
+        fontWeight: fontWeights.bold,
+        lineHeight: 1,
+    },
+    h3: {
+        fontSize: fontSizes[5],
+        fontWeight: fontWeights.bold,
+        lineHeight: 1,
+    },
+    h4: {
+        fontSize: fontSizes[4],
+        fontWeight: fontWeights.bold,
+        lineHeight: 1,
+    },
+    h5: {
+        fontSize: fontSizes[3],
+        fontWeight: fontWeights.bold,
+        lineHeight: 1,
+    },
+    h6: {
+        fontSize: fontSizes[2],
+        fontWeight: fontWeights.bold,
+        lineHeight: 1,
+    },
+    p: {
+        fontSize: fontSizes[2],
+        lineHeight: 1.5,
+    },
+    label: {
+        fontSize: fontSizes[1],
+        lineHeight: 1.5,
+    },
+};
+export type TextStyleKeys = keyof typeof textStyles;
