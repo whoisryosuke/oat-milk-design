@@ -1,11 +1,12 @@
 import type { Preview } from '@storybook/react-native-web-vite'
+import { ThemedView } from "../components/themed-view"
 
 const preview: Preview = {
   parameters: {
     controls: {
       matchers: {
-       color: /(background|color)$/i,
-       date: /Date$/i,
+        color: /(background|color)$/i,
+        date: /Date$/i,
       },
     },
 
@@ -16,6 +17,16 @@ const preview: Preview = {
       test: 'todo'
     }
   },
+
+  decorators: [
+    (Story, context) => {
+      return (
+        <ThemedView>
+          <Story />
+        </ThemedView>
+      );
+    },
+  ],
 };
 
 export default preview;
