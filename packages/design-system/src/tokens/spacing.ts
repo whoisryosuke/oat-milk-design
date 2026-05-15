@@ -1,5 +1,6 @@
 // We keep a reflection around since keyof space below is a CSS var (not ramped integer)
 export const space = {
+    0: 0,
     1: 4,
     2: 8,
     3: 12,
@@ -15,6 +16,16 @@ export const space = {
 };
 export type SpaceRamp = keyof typeof space;
 
+export const radius = {
+    0: 0,
+    1: 3,
+    2: 4,
+    3: 6,
+    4: 8,
+    5: 12,
+    6: 16,
+};
+export type RadiusRamp = keyof typeof radius;
 
 export const columns = {
     0: "256px",
