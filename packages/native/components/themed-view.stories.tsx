@@ -26,6 +26,14 @@ const meta = {
                 defaultValue: { summary: "0" },
             },
         },
+        m: {
+            control: { type: "select" },
+            options: Object.keys(space),
+            description: "Margin",
+            table: {
+                defaultValue: { summary: "0" },
+            },
+        },
     }
 } satisfies Meta<typeof ThemedView>;
 
@@ -55,6 +63,26 @@ export const Padding: Story = {
         borderRadius: 3,
         bg: "blue-7",
         p: 6,
+        children: <ThemedText>Oat milk</ThemedText>
+    },
+};
+
+export const Margin: Story = {
+    args: {
+        borderRadius: 3,
+        bg: "blue-7",
+        m: 6,
+        style: {
+            width: 100,
+            height: 200,
+        }
+    },
+};
+
+export const BackgroundColor: Story = {
+    args: {
+        borderRadius: 3,
+        bg: "blue-7",
         children: <ThemedText>Oat milk</ThemedText>
     },
 };

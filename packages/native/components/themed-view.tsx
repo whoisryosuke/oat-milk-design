@@ -10,12 +10,14 @@ export type ThemedViewProps = ViewProps & {
   bg?: ColorProp;
   borderRadius?: RadiusRamp;
   p?: SpaceRamp;
+  m?: SpaceRamp;
 };
 
-export function ThemedView({ style, lightColor, darkColor, bg = "gray-1", borderRadius = 1, p = 0, ...otherProps }: ThemedViewProps) {
+export function ThemedView({ style, lightColor, darkColor, bg = "gray-1", borderRadius = 1, p = 0, m = 0, ...otherProps }: ThemedViewProps) {
   const backgroundColor = useThemeColor({ light: lightColor, dark: darkColor }, bg);
   const borderRadiusProp = radius[borderRadius];
   const padding = space[p];
+  const margin = space[m];
 
-  return <View style={[{ backgroundColor, borderRadius: borderRadiusProp, padding }, style]} {...otherProps} />;
+  return <View style={[{ backgroundColor, borderRadius: borderRadiusProp, padding, margin }, style]} {...otherProps} />;
 }
