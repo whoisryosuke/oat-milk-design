@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native';
 
 import { ThemedView } from './themed-view';
 import { ThemedText } from './themed-text';
-import { radius } from '@whoisryosuke/oat-milk-design-system/src/tokens/spacing';
+import { radius, space } from '@whoisryosuke/oat-milk-design-system/src/tokens/spacing';
 
 const meta = {
     title: 'Example/ThemedView',
@@ -14,6 +14,14 @@ const meta = {
             control: { type: "select" },
             options: Object.keys(radius),
             description: "Border Radius",
+            table: {
+                defaultValue: { summary: "0" },
+            },
+        },
+        p: {
+            control: { type: "select" },
+            options: Object.keys(space),
+            description: "Padding",
             table: {
                 defaultValue: { summary: "0" },
             },
@@ -39,5 +47,14 @@ export const Radius: Story = {
             width: 100,
             height: 200,
         }
+    },
+};
+
+export const Padding: Story = {
+    args: {
+        borderRadius: 3,
+        bg: "blue-7",
+        p: 6,
+        children: <ThemedText>Oat milk</ThemedText>
     },
 };
