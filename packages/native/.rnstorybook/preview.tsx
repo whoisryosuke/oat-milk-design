@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/react-native';
+import '../theme/init';
 
 const preview: Preview = {
   parameters: {

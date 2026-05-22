@@ -5,6 +5,7 @@
   "scripts": {
     "watch": "pnpm --filter @whoisryosuke/oat-milk-styled-system run watch",
     "dev": "pnpm --filter @whoisryosuke/oat-milk-design run storybook",
+    "dev:native": "pnpm --filter @whoisryosuke/oat-milk-native run storybook:ios",
     "build": "pnpm -r run build",
     "lint": "pnpm -r run lint",
     "tsx": "tsx"
