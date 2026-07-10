@@ -9,7 +9,7 @@ import { view } from './storybook.requires';
  * Use it as your React Native Storybook entrypoint and wrap `StorybookUIRoot`
  * with application decorators/providers (theme, i18n, state, navigation, etc).
  */
-const StorybookUIRoot = view.getStorybookUI({
+export const StorybookUIRoot = view.getStorybookUI({
   shouldPersistSelection: true,
   storage: {
     getItem: AsyncStorage.getItem,
